@@ -17,7 +17,8 @@ CV_BRAND = "assets/Diana-Lafazan-CV-Brand-Designer.pdf"
 CV_UX = "assets/Diana-Lafazan-CV-UX-UI-Designer.pdf"
 
 # ── Projects ────────────────────────────────────────────────────────────────
-# slides: (alt text) for each assets/img/projects/<slug>/NN.jpg, in order.
+# slides: (alt text) for each assets/img/projects/<slug>/NN.webp, in order.
+# cover: the card image (a .webp twin is shown on the page; the .jpg is the link preview).
 PROJECTS = {
     "automotor": dict(
         title="Automotor",
@@ -129,8 +130,8 @@ PROJECTS = {
                ("Role", "Senior designer, as part of Malka Media’s design team"), ("Scope", "Weekly thumbnails, podcast art, name plates")],
         live=None,
         behance="https://www.behance.net/gallery/255116809/The-Stephen-A-Smith-Show-Weekly-Series-Design",
-        onair=[("onair-interview.jpg", "The Stephen A. Smith Show on air: Stephen A. Smith and Jesse Palmer side by side, with the show logo and name bars"),
-               ("onair-open.jpg", "The Stephen A. Smith Show open on air")],
+        onair=[("onair-interview.webp", "The Stephen A. Smith Show on air: Stephen A. Smith and Jesse Palmer side by side, with the show logo and name bars"),
+               ("onair-open.webp", "The Stephen A. Smith Show open on air")],
         onair_caption="On air: the interview layout and show open, designed as part of Malka Media’s design team.",
         slides=["The Stephen A. Smith Show thumbnails",
                 "The system: one master file",
@@ -148,7 +149,11 @@ DIGITAL = ["automotor", "empedril"]
 
 
 # ── Shared pieces ───────────────────────────────────────────────────────────
-def page(title, description, body, pre):
+SITE = "https://dianalafazan.com/"
+
+
+def page(title, description, body, pre, path, image="share-product.jpg"):
+    """path: the page's address under SITE; image: the link-preview picture in assets/img."""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -156,6 +161,18 @@ def page(title, description, body, pre):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
+  <link rel="canonical" href="{SITE}{path}">
+  <link rel="icon" href="{pre}favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="{pre}assets/icons/icon-32.png">
+  <link rel="apple-touch-icon" href="{pre}assets/icons/icon-180.png">
+  <!-- Link previews (LinkedIn, email, WhatsApp, Slack) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Diana Lafazan">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:url" content="{SITE}{path}">
+  <meta property="og:image" content="{SITE}assets/img/{image}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="{pre}assets/css/site.css">
 </head>
 <body>
@@ -192,7 +209,7 @@ def card(slug, pre):
                  f'<source src="{pre}assets/img/{mp4}" type="video/mp4"></video>'
                  f'<img class="still" src="{pre}assets/img/{still}" alt="{label}">')
     else:
-        media = f'<img src="{pre}assets/img/{p["cover"]}" alt="{p["title"]} project cover" loading="lazy">'
+        media = f'<img src="{pre}assets/img/{p["cover"].replace(".jpg", ".webp")}" alt="{p["title"]} project cover" loading="lazy">'
     return f"""      <a class="card" href="{pre}work/{slug}.html">
         <div class="thumb">{media}</div>
         <div class="meta"><h3>{p["title"]}</h3><span class="tag">{p["card_tag"]}</span></div>
@@ -220,7 +237,7 @@ def hero(eyebrow, h1, lede, cv, pre):
         <p class="note">U.S. permanent resident · No sponsorship needed</p>
       </div>
       <figure class="portrait">
-        <img src="{pre}assets/img/diana.jpg" alt="Diana Lafazan working on a laptop by a window">
+        <img src="{pre}assets/img/diana.webp" alt="Diana Lafazan working on a laptop by a window">
       </figure>
     </div>
   </section>"""
@@ -332,7 +349,7 @@ def build_home():
     body = "\n".join([
         header("./"),
         "<main>",
-        hero("Product designer · English &amp; Español",
+        hero("Product designer",
              "I design products around what people came to do, and ship them myself.",
              "I start with who’s actually arriving and what they came to do, shape the structure and the interface around that, then build it and put it live myself. Behind that, 13 years of brand, campaign and broadcast design, so the craft holds up as well as the thinking.",
              CV_UX, ""),
@@ -348,13 +365,13 @@ def build_home():
     ])
     return page("Diana Lafazan — Product Designer",
                 "Diana Lafazan is a product designer in Austin, TX who takes products from the first research question to a live site, backed by 13 years of brand and campaign design.",
-                body, "")
+                body, "", "")
 
 
 def build_role(kind):
     pre = "../"
     if kind == "brand":
-        h = hero("Brand &amp; graphic designer · English &amp; Español",
+        h = hero("Brand &amp; graphic designer",
                  "Brands that hold together on the shelf, on screen and on the street.",
                  "Thirteen years of identity, packaging, campaign and broadcast design in the U.S. and Latin America. I do my best work inside a brand, at volume: a pay-per-view campaign in every format, a bank’s launch across 18 billboard sizes, a 44-SKU coffee line.",
                  CV_BRAND, pre)
@@ -362,9 +379,10 @@ def build_role(kind):
         rest = [how(HOW_BRAND), about(ROWS_BRAND),
                 contact("Looking for a designer who keeps the brand right at volume?", [("Download CV", CV_BRAND)], pre)]
         nums = numbers(NUMS_BRAND)
+        path, image = "brand/", "share-brand.jpg"
         title, desc = "Diana Lafazan — Brand &amp; Graphic Designer", "Brand, packaging, campaign and broadcast design by Diana Lafazan: Showtime, ueno Bank, America Coffee, The Stephen A. Smith Show."
     else:
-        h = hero("UX/UI &amp; web designer · English &amp; Español",
+        h = hero("Product designer · UX/UI &amp; web",
                  "I design websites around what people came to do, and ship them myself.",
                  "From the first question (who arrives, and why) to a site people actually use, without handing it off. Four live sites for one client group since 2024, on top of 13 years of brand and campaign design.",
                  CV_UX, pre)
@@ -374,9 +392,10 @@ def build_role(kind):
         rest = [how(HOW_DIGITAL), about(ROWS_DIGITAL),
                 contact("Need a site designed and live, not just designed?", [("Download CV", CV_UX)], pre)]
         nums = numbers(NUMS_DIGITAL)
-        title, desc = "Diana Lafazan — UX/UI &amp; Web Designer", "Websites researched, designed and built in Framer by Diana Lafazan: Automotor and Empedril."
+        path, image = "digital/", "share-product.jpg"
+        title, desc = "Diana Lafazan — Product Designer", "Product and web design by Diana Lafazan, researched, designed and built: Automotor and Empedril."
     body = "\n".join([header("./"), "<main>", h, '  <div class="wrap">', nums, work, *rest, "  </div>", "</main>"])
-    return page(title, desc, body, pre)
+    return page(title, desc, body, pre, path, image)
 
 
 BACK_SCRIPT = """<script>
@@ -399,7 +418,7 @@ def build_project(slug):
 
     figs = []
     for i, alt in enumerate(p["slides"], 1):
-        figs.append(f'      <img src="{pre}assets/img/projects/{slug}/{i:02d}.jpg" alt="{alt}" loading="{"eager" if i == 1 else "lazy"}">')
+        figs.append(f'      <img src="{pre}assets/img/projects/{slug}/{i:02d}.webp" alt="{alt}" loading="{"eager" if i == 1 else "lazy"}">')
         if i == 1 and "onair" in p:
             imgs = "".join(f'<img src="{pre}assets/img/projects/{slug}/{f}" alt="{alt}" loading="lazy">' for f, alt in p["onair"])
             figs.append(f'      <figure class="onair">{imgs}<figcaption>{p["onair_caption"]}</figcaption></figure>')
@@ -435,7 +454,24 @@ def build_project(slug):
   </div>
 </main>
 {BACK_SCRIPT}"""
-    return page(f"{p['title']} — Diana Lafazan", p["card_line"], body, pre)
+    return page(f"{p['title']} — Diana Lafazan", p["card_line"], body, pre, f"work/{slug}.html", p["cover"])
+
+
+def build_404():
+    body = f"""{header("/")}
+<main class="wrap">
+  <section class="project-head" style="min-height: 52vh;">
+    <span class="eyebrow">404</span>
+    <h1>This page doesn’t exist.</h1>
+    <p class="lede">The link may be old or mistyped. Here’s where to find the work:</p>
+    <div class="btn-row">
+      <a class="btn primary" href="/">Home</a>
+      <a class="btn" href="/digital/">Product &amp; web work</a>
+      <a class="btn" href="/brand/">Brand work</a>
+    </div>
+  </section>
+</main>"""
+    return page("Page not found — Diana Lafazan", "This page doesn’t exist. See Diana Lafazan’s work instead.", body, "/", "")
 
 
 REDIRECT = """<!DOCTYPE html>
@@ -451,6 +487,7 @@ def main():
         "brand/index.html": build_role("brand"),
         "digital/index.html": build_role("digital"),
         "work/index.html": REDIRECT,
+        "404.html": build_404(),
     }
     for slug in PROJECTS:
         out[f"work/{slug}.html"] = build_project(slug)
