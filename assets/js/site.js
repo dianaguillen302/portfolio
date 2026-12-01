@@ -11,6 +11,24 @@
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 
+  // Light/dark switch: follows the device until the visitor picks; the choice is remembered.
+  var btn = document.querySelector('.theme');
+  if (btn) {
+    var sys = window.matchMedia('(prefers-color-scheme: dark)');
+    var current = function () { return root.dataset.theme || (sys.matches ? 'dark' : 'light'); };
+    var label = function () { btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); };
+    label();
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.classList.add('switching');
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+      setTimeout(function () { root.classList.remove('switching'); }, 500);
+    });
+    sys.addEventListener && sys.addEventListener('change', label);
+  }
+
   if (still || !('IntersectionObserver' in window)) return;
   root.classList.add('motion');
 

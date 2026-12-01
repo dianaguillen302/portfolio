@@ -22,8 +22,9 @@
   --gutter: clamp(18px, 5vw, 72px);
   --max: 1240px;
 }
+/* Dark: follows the device unless the visitor picks with the switch (stored per browser). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #121211;
     --card: #1C1B19;
     --ink: #F2EFEA;
@@ -36,6 +37,20 @@
     --live-bg: rgba(76, 195, 131, 0.13);
   }
 }
+:root[data-theme="dark"] {
+    --paper: #121211;
+    --card: #1C1B19;
+    --ink: #F2EFEA;
+    --text: #C9C5BE;
+    --muted: #9C978F;
+    --line: #2A2926;
+    --accent: #7C8BFF;
+    --accent-ink: #9AA5FF;
+    --live: #4CC383;
+    --live-bg: rgba(76, 195, 131, 0.13);
+  }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -215,3 +230,20 @@ strong { color: var(--ink); }
 /* Links: the underline fills with the accent from the left */
 .link, .path a { background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1.5px no-repeat; transition: background-size .35s ease, border-color .2s ease; }
 .link:hover, .path a:hover { background-size: 100% 1.5px; border-color: transparent; }
+
+/* Light/dark switch in the header */
+.top .right { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+.theme { display: grid; place-items: center; width: 38px; height: 38px; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s ease, transform .4s cubic-bezier(.2, .75, .15, 1); }
+.theme:hover { border-color: var(--ink); }
+.theme:active { transform: rotate(40deg) scale(.92); }
+.theme svg { width: 17px; height: 17px; grid-area: 1 / 1; transition: opacity .3s ease, transform .5s cubic-bezier(.2, .75, .15, 1); }
+.theme .moon { opacity: 0; transform: rotate(-60deg) scale(.6); }
+:root[data-theme="dark"] .theme .sun { opacity: 0; transform: rotate(60deg) scale(.6); }
+:root[data-theme="dark"] .theme .moon { opacity: 1; transform: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme .sun { opacity: 0; transform: rotate(60deg) scale(.6); }
+  :root:not([data-theme="light"]) .theme .moon { opacity: 1; transform: none; }
+}
+/* Colors glide when switching, without animating on first load */
+.switching, .switching * { transition: background-color .45s ease, color .45s ease, border-color .45s ease !important; }
+@media (max-width: 420px) { .theme { width: 34px; height: 34px; } }
