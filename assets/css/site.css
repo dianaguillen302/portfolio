@@ -9,16 +9,16 @@
       Light by default; dark follows the visitor's device setting. ── */
 :root {
   color-scheme: light dark;
-  --paper: #F7F5F1;
-  --card: #EFECE6;
+  --paper: #F5F2EB;
+  --card: #EDE8DF;
   --ink: #141414;
   --text: #3D3B38;
   --muted: #6A665F;
-  --line: #E2DED6;
+  --line: #E0D9CD;
   --accent: #1F35D6;
   --accent-ink: #1F35D6;
   --live: #2E9E5B;
-  --live-bg: #E6F2EA;
+  --live-bg: #E4F0E5;
   --gutter: clamp(18px, 5vw, 72px);
   --max: 1240px;
 }

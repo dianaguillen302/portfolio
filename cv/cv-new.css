@@ -8,7 +8,7 @@
 @page { size: letter; margin: 0; }   /* margins live in the body padding, so the paper color fills the page */
 @media print { body { padding: 0.34in 0.55in; } }
 * { box-sizing: border-box; }
-html, body { background: #F7F5F1; }   /* the site's warm paper */
+html, body { background: #F5F2EB; }   /* the site's warm paper */
 body { margin: 0; color: #141414; font: 9.1pt/1.33 'Plus Jakarta Sans', Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 @media screen { body { max-width: 8.5in; margin: 24px auto; padding: 0.5in 0.6in; box-shadow: 0 1px 6px rgba(0,0,0,.15); } }
 h1, h2, h3 { font-family: 'Outfit', Arial, sans-serif; margin: 0; }
@@ -23,7 +23,7 @@ h1::after { content: ""; width: 6pt; height: 6pt; border-radius: 50%; background
 
 section { margin-top: 7pt; }
 h2 { font-size: 9.5pt; font-weight: 600; letter-spacing: 0.3pt; text-transform: uppercase; color: #1F35D6; margin-bottom: 4pt; display: flex; align-items: center; gap: 8pt; }
-h2::after { content: ""; flex: 1; height: 0.6pt; background: #E2DED6; }
+h2::after { content: ""; flex: 1; height: 0.6pt; background: #E0D9CD; }
 p { margin: 0; }
 .summary { color: #2B2926; }
 
