@@ -145,11 +145,83 @@ PROJECTS = {
                 "Square social assets",
                 "On-screen name plates"],
     ),
+    # Zicron: three self-initiated pieces (web app, marketing site, iOS concept). Labeled as such
+    # everywhere, as on Behance. All patient data in the slides is fictional.
+    "zicron-workspace": dict(
+        title="Zicron Workspace",
+        card_tag="Web app · self-initiated",
+        card_line="A medical-records web app, reordered around the hearing date and the page behind every finding.",
+        cover="card-zicron-workspace.jpg",
+        eyebrow="Web app redesign · self-initiated · 2026",
+        h1="Everything was on the case screen. Nothing said what mattered.",
+        lede="Zicron Workspace is the web app where attorneys and nurse consultants review medical records, see what a case needs and check where every finding came from. I started from the existing coded app: 18 links in the side navigation for a single case, findings cited with footnotes that had no page number, and the hearing date, the one that drives the work, mid-page in light grey at 2.54:1 contrast.",
+        decision="<strong>The decision I’d defend:</strong> the content barely changed; the order and the weight did. Eighteen links became eight tabs under the name, the hearing became a countdown in the header, and every finding got a page chip that opens its source with the cited line marked. Checking a finding is now one click.",
+        facts=[("Type", "Self-initiated redesign of an existing web app"), ("Year", "2026"),
+               ("Role", "Product designer: audit, IA, UI, responsive"), ("Scope", "Claims list, case overview, timeline, source viewer")],
+        live=None,
+        behance="https://www.behance.net/gallery/258992233/Zicron-Medical-Record-Review-Workspace",
+        slides=["Zicron Workspace on a desktop monitor",
+                "What Zicron Workspace is, and what the redesign changed",
+                "Click the page. See the proof.",
+                "The problem: the case screen I started from, with four issues marked",
+                "The redesigned case overview: hearing countdown, gaps, line of care, score and source",
+                "Before and after, the same case on the same day",
+                "Checking a finding: one click to the cited page",
+                "The timeline and the claims list",
+                "The timeline on desktop, and the same case on a phone"],
+    ),
+    "zicron-website": dict(
+        title="Zicron website",
+        card_tag="Website · self-initiated",
+        card_line="Four visual styles and three prices for one service, rebuilt into one clear site.",
+        cover="card-zicron-website.jpg",
+        eyebrow="Website redesign · self-initiated · 2026",
+        h1="One service, four visual styles and three different prices.",
+        lede="Zicron turns medical records into chronologies for legal teams, with every finding tied to its page. Its marketing site didn’t say so clearly. I audited 25 public pages and logged 54 findings, 20 of them high severity. The site used four visual styles, had about 25 routes with only 7 reachable from home, and showed the same package at a different price on three pages.",
+        decision="<strong>The decision I’d defend:</strong> show the real product on the home page. Right under a one-sentence hero sits the actual case screen, so a buyer sees what they get before reading about it. Behind it, a sitemap built around what people buy, and one pricing page that every service page matches.",
+        facts=[("Type", "Self-initiated redesign"), ("Year", "2026"),
+               ("Role", "Product designer: audit, sitemap, UI"), ("Scope", "Home, service pages and pricing, desktop and mobile")],
+        live=None,
+        behance="https://www.behance.net/gallery/259262377/Zicron-Website-Redesign-for-a-Medical-Records-Service",
+        slides=["The redesigned Zicron website on a laptop",
+                "What the Zicron website is, and what the redesign changed",
+                "One site. One price. One clear next step.",
+                "The problem: four visual styles and three prices for one service",
+                "The new sitemap, organized around what people buy",
+                "The new home page, with the real case screen below the hero",
+                "One pricing page, and service pages that share one layout",
+                "Before and after: first screen, services and mobile",
+                "The home page on a phone"],
+    ),
+    "zicron-ios": dict(
+        title="Zicron on the go",
+        card_tag="iOS concept · 2026",
+        card_line="A phone companion for the few things nurse consultants check between meetings.",
+        cover="card-zicron-ios.jpg",
+        eyebrow="iOS app concept · 2026",
+        h1="The review happens at a desk. The phone only needs four jobs.",
+        lede="Nurse consultants do the real review at a desk, with the full record open. Between meetings they check the same few things on a phone. The coded web app already worked at 390px, but in desk order: actions and tabs before the case, and the source page a long scroll away from the finding it proves. So I asked what a phone should do on its own, and left the rest to the desk.",
+        decision="<strong>The decision I’d defend:</strong> four jobs and nothing else up front: see what’s due, know where a case stands, check one finding against its page, and know what’s missing before a hearing. A finding’s page opens in a sheet over the case, with Looks right and Flag at thumb height. On a foldable, the sheet becomes a pane beside the case.",
+        facts=[("Type", "Concept, not yet tested with users"), ("Year", "2026"),
+               ("Role", "Product designer (UX/UI)"), ("Scope", "5 core screens, plus a foldable layout")],
+        live=None,
+        behance="https://www.behance.net/gallery/259264109/Zicron-iOS-App-Concept-for-Medical-Record-Review",
+        slides=["Zicron on the go: medical records, checked between meetings",
+                "What the app is for",
+                "Check the finding. Not the whole file.",
+                "Why a phone app: four jobs the phone does on its own",
+                "Two short trips through the app, drawn as structure first",
+                "From structure to screen",
+                "The Today screen and the case screen",
+                "Checking a finding against its source page",
+                "The app folded and open on a foldable phone",
+                "Between meetings: what’s due today, in one look"],
+    ),
 }
 
 
 # Card titles where the short name differs from the project title.
-CARD_TITLE = {"showtime": "Spence Jr vs Crawford", "ueno": "ueno · Llegó ueno"}
+CARD_TITLE = {"showtime": "Spence Jr vs Crawford", "ueno": "ueno · Llegó ueno", "zicron-ios": "Zicron iOS app"}
 # Clean cover crops (no title baked in), in assets/img/covers/<slug>.webp
 COVER_ALT = {
     "automotor": "Automotor website on desktop and phone",
@@ -158,15 +230,21 @@ COVER_ALT = {
     "america-coffee": "America Coffee bags",
     "stephen-a-smith": "The Stephen A. Smith Show thumbnail",
     "ueno": "Three Llegó ueno key visuals",
+    "zicron-workspace": "Zicron Workspace case screen on a desktop monitor",
+    "zicron-website": "The redesigned Zicron website on a laptop",
+    "zicron-ios": "The Zicron iOS app concept in a hand, on the Today screen",
 }
 
-PRODUCT = ["automotor", "empedril"]
+# The first project in a chapter runs full width (WIDE): the strongest piece leads.
+WIDE = {"zicron-workspace"}
+PRODUCT_HOME = ["zicron-workspace", "automotor", "empedril"]
+PRODUCT = ["zicron-workspace", "automotor", "empedril", "zicron-website", "zicron-ios"]
 BRAND = ["showtime", "america-coffee", "stephen-a-smith", "ueno"]
 
 
 # ── Shared pieces ───────────────────────────────────────────────────────────
 SITE = "https://dianalafazan.com/"
-STATUS = '<span class="status"><i aria-hidden="true"></i>Available for full-time roles · Austin, TX · Open to relocation</span>'
+STATUS = '<span class="status"><i aria-hidden="true"></i>Available for full-time roles · Austin, TX / Colorado</span>'
 
 
 def page(title, description, body, pre, path, image="share-product.jpg"):
@@ -197,7 +275,7 @@ def page(title, description, body, pre, path, image="share-product.jpg"):
 <!-- Generated by tools/build.py: edit the text there, not here. -->
 <div class="wrap">
 {body}
-  <footer class="site-footer"><span>© 2026 Diana Lafazan</span><span>Austin, TX</span></footer>
+  <footer class="site-footer"><span>© 2026 Diana Lafazan</span><span>Austin, TX / Colorado</span></footer>
 </div>
 <script src="{pre}assets/js/site.js" defer></script>
 </body>
@@ -227,7 +305,8 @@ def card(slug, pre, lazy=True):
     p = PROJECTS[slug]
     title = CARD_TITLE.get(slug, p["title"])
     load = ' loading="lazy"' if lazy else ""
-    return f"""          <a class="work" href="{pre}work/{slug}.html">
+    cls = "work wide" if slug in WIDE else "work"
+    return f"""          <a class="{cls}" href="{pre}work/{slug}.html">
             <div class="img"><img src="{pre}assets/img/covers/{slug}.webp" alt="{COVER_ALT[slug]}"{load}></div>
             <div class="row"><h3>{title}</h3><span>{p["card_tag"]}</span></div>
             <p>{p["card_line"]} <span class="go" aria-hidden="true">→</span></p>
@@ -312,7 +391,7 @@ def contact(h2, cvs, pre):
         <a class="link" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="link" href="{BEHANCE}" target="_blank" rel="noopener">Behance ↗</a>
       </div>
-      <p class="meta">Austin, TX · Open to relocation · Hybrid or remote · U.S. permanent resident, no sponsorship needed</p>
+      <p class="meta">Austin, TX / Colorado · Hybrid or remote · U.S. permanent resident, no sponsorship needed</p>
     </section>"""
 
 
@@ -337,7 +416,7 @@ HOW_BRAND = [("Read the brand first", "I work from what the brand has already pu
              ("Design the system, then the piece", "Templates and rules do the repetitive work, so the craft goes where it shows."),
              ("Own it to production", "Production files, broadcast templates ready before air, walls measured on site. Accountable for how it looks in the world.")]
 
-PRODUCT_INTRO = "Researched, designed, built and shipped by me. Sites and tools people use to get something done."
+PRODUCT_INTRO = "Web apps and sites people use to get something done. Researched and designed by me; the client sites, built and shipped by me too."
 BRAND_INTRO = "Identity, packaging and broadcast systems that hold up at volume, on the shelf, on screen and on air."
 
 
@@ -347,7 +426,7 @@ def build_home():
     # Each chapter ends with a path for that kind of role.
     work = "\n".join([
         '    <section id="work">',
-        group("product", "01", "Product &amp; web", PRODUCT_INTRO, PRODUCT, "",
+        group("product", "01", "Product &amp; web", PRODUCT_INTRO, PRODUCT_HOME, "",
               path_row("Hiring for a product role?", [("All product work →", "digital/", False), ("Product CV ↓", CV_UX, False)]), lazy=False),
         group("brand", "02", "Brand &amp; campaign", BRAND_INTRO, BRAND, "",
               path_row("Hiring for a brand role?", [("All brand work →", "brand/", False), ("Brand CV ↓", CV_BRAND, False)])),
@@ -385,7 +464,7 @@ def build_role(kind):
         path, image = "brand/", "share-brand.jpg"
         title, desc = "Diana Lafazan — Brand &amp; Graphic Designer", "Brand, packaging, campaign and broadcast design by Diana Lafazan: Showtime, ueno Bank, America Coffee, The Stephen A. Smith Show."
     else:
-        h = hero("I design websites around what people came to do, <em>and ship them myself.</em>",
+        h = hero("I design products around what people came to do, <em>and ship them myself.</em>",
                  "From the first question (who arrives, and why) to a site people actually use, without handing it off. Four live sites for one client group since 2024, on top of 13 years of brand and campaign design.",
                  CV_UX, pre)
         also = ('Also for the same group: <a class="out" href="https://carmotor.com.py" target="_blank" rel="noopener">Carmotor ↗</a> '
@@ -395,7 +474,7 @@ def build_role(kind):
         rest = [proof(NUMS_DIGITAL), how(HOW_DIGITAL), about("Thirteen years of craft, now pointed at products.", pre),
                 contact("Hiring a product designer who ships?", [("Download CV", CV_UX)], pre)]
         path, image = "digital/", "share-product.jpg"
-        title, desc = "Diana Lafazan — Product Designer", "Product and web design by Diana Lafazan, researched, designed and built: Automotor and Empedril."
+        title, desc = "Diana Lafazan — Product Designer", "Product and web design by Diana Lafazan: the Zicron medical-records web app, and the Automotor and Empedril sites she designed and built."
     body = "\n".join([header("./"), "  <main>", h, '    <section id="work">', g, "    </section>", *rest, "  </main>"])
     return page(title, desc, body, pre, path, image)
 

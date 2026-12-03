@@ -112,6 +112,10 @@ strong { color: var(--ink); }
 .work p { font-size: 16px; color: var(--muted); max-width: 52ch; }
 .work .go { display: inline-block; transition: transform .25s ease; color: var(--accent-ink); }
 .work:hover .go { transform: translateX(5px); }
+/* The lead project runs the full width of its chapter. */
+.work.wide { grid-column: 1 / -1; }
+.work.wide .img { aspect-ratio: 2.4 / 1; }
+.work.wide h3 { font-size: clamp(22px, 2.4vw, 28px); }
 /* A path for each kind of role, at the end of its panel */
 .path { margin-top: clamp(32px, 4vw, 48px); padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; font-size: 16px; }
 .path span { color: var(--muted); margin-right: auto; }
@@ -184,6 +188,7 @@ strong { color: var(--ink); }
 }
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
+  .work.wide .img { aspect-ratio: 1616 / 960; }
   .group-head { grid-template-columns: minmax(0, 1fr); }
   .group-head p { justify-self: start; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
