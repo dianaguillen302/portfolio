@@ -274,7 +274,7 @@ def page(title, description, body, pre, path, image="share-product.jpg"):
   <meta property="og:url" content="{SITE}{path}">
   <meta property="og:image" content="{SITE}assets/img/{image}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{pre}assets/css/site.css">
+  <link rel="stylesheet" href="{pre}{v('assets/css/site.css')}">
   <script>try {{ var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; }} catch (e) {{}}</script>
 </head>
 <body>
@@ -283,7 +283,7 @@ def page(title, description, body, pre, path, image="share-product.jpg"):
 {body}
   <footer class="site-footer"><span>© 2026 Diana Lafazan</span><span>Austin, TX</span></footer>
 </div>
-<script src="{pre}assets/js/site.js" defer></script>
+<script src="{pre}{v('assets/js/site.js')}" defer></script>
 </body>
 </html>
 """

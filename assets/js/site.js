@@ -90,21 +90,4 @@
     requestAnimationFrame(step);
     setTimeout(function () { b.textContent = m[1] + rest; }, dur + 300);  // always land on the real number
   }
-
-  // A "View" cursor over project covers, on devices with a real pointer.
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var dot = document.createElement('div'); dot.className = 'cursor'; dot.textContent = 'View'; dot.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(dot);
-    var x = 0, y = 0, cx = 0, cy = 0, raf = null;
-    var loop = function () {
-      cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;
-      dot.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
-      raf = (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) ? requestAnimationFrame(loop) : null;
-    };
-    document.querySelectorAll('.work .img').forEach(function (img) {
-      img.addEventListener('mouseenter', function (e) { cx = x = e.clientX; cy = y = e.clientY; loop(); dot.classList.add('on'); });
-      img.addEventListener('mouseleave', function () { dot.classList.remove('on'); });
-      img.addEventListener('mousemove', function (e) { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
-    });
-  }
 })();
