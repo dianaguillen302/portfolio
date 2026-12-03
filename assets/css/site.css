@@ -252,3 +252,5 @@ strong { color: var(--ink); }
 /* Colors glide when switching, without animating on first load */
 .switching, .switching * { transition: background-color .45s ease, color .45s ease, border-color .45s ease !important; }
 @media (max-width: 420px) { .theme { width: 34px; height: 34px; } }
+/* Relocation note: secondary to the city, so it sits a step smaller and quieter. */
+.reloc { font-size: .82em; font-weight: 500; color: var(--muted); }

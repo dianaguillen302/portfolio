@@ -44,3 +44,5 @@ li::marker { color: #1F35D6; }
 .edu div { display: flex; justify-content: space-between; gap: 12pt; }
 .edu .when { color: #6A665F; white-space: nowrap; }
 .role a { color: #1F35D6; }
+/* Relocation note: secondary to the city. */
+.reloc { font-size: .85em; color: #8A857D; }

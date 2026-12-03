@@ -244,7 +244,7 @@ BRAND = ["showtime", "america-coffee", "stephen-a-smith", "ueno"]
 
 # ── Shared pieces ───────────────────────────────────────────────────────────
 SITE = "https://dianalafazan.com/"
-STATUS = '<span class="status"><i aria-hidden="true"></i>Available for full-time roles · Austin, TX · Open to relocating to Colorado</span>'
+STATUS = '<span class="status"><i aria-hidden="true"></i>Available for full-time roles · Austin, TX <small class="reloc">· Open to relocating to Colorado</small></span>'
 
 
 def page(title, description, body, pre, path, image="share-product.jpg"):
@@ -391,7 +391,7 @@ def contact(h2, cvs, pre):
         <a class="link" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="link" href="{BEHANCE}" target="_blank" rel="noopener">Behance ↗</a>
       </div>
-      <p class="meta">Austin, TX · Open to relocating to Colorado · Hybrid or remote · U.S. permanent resident, no sponsorship needed</p>
+      <p class="meta">Austin, TX <small class="reloc">· Open to relocating to Colorado</small> · Hybrid or remote · U.S. permanent resident, no sponsorship needed</p>
     </section>"""
 
 
