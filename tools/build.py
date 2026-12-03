@@ -7,8 +7,14 @@ header, one card, one project template. Run from the repo root:
 Edit the text here, not in the generated .html files (they are overwritten).
 """
 from pathlib import Path
+import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def v(rel):
+    """Image address with a short content fingerprint, so a replaced image is never served from an old cache."""
+    return f"{rel}?v={hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]}"
 
 EMAIL = "dilafazan@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/dianalafazan/"
@@ -307,7 +313,7 @@ def card(slug, pre, lazy=True):
     load = ' loading="lazy"' if lazy else ""
     cls = "work wide" if slug in WIDE else "work"
     return f"""          <a class="{cls}" href="{pre}work/{slug}.html">
-            <div class="img"><img src="{pre}assets/img/covers/{slug}.webp" alt="{COVER_ALT[slug]}"{load}></div>
+            <div class="img"><img src="{pre}{v(f'assets/img/covers/{slug}.webp')}" alt="{COVER_ALT[slug]}"{load}></div>
             <div class="row"><h3>{title}</h3><span>{p["card_tag"]}</span></div>
             <p>{p["card_line"]} <span class="go" aria-hidden="true">→</span></p>
           </a>"""
@@ -503,9 +509,9 @@ def build_project(slug):
 
     figs = []
     for i, alt in enumerate(p["slides"], 1):
-        figs.append(f'      <img src="{pre}assets/img/projects/{slug}/{i:02d}.webp" alt="{alt}" loading="{"eager" if i == 1 else "lazy"}">')
+        figs.append(f'      <img src="{pre}{v(f"assets/img/projects/{slug}/{i:02d}.webp")}" alt="{alt}" loading="{"eager" if i == 1 else "lazy"}">')
         if i == 1 and "onair" in p:
-            imgs = "".join(f'<img src="{pre}assets/img/projects/{slug}/{f}" alt="{alt}" loading="lazy">' for f, alt in p["onair"])
+            imgs = "".join(f'<img src="{pre}{v(f"assets/img/projects/{slug}/{f}")}" alt="{alt}" loading="lazy">' for f, alt in p["onair"])
             figs.append(f'      <figure class="onair">{imgs}<figcaption>{p["onair_caption"]}</figcaption></figure>')
     slides = "\n".join(figs)
 
