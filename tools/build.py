@@ -151,18 +151,18 @@ PROJECTS = {
                 "Square social assets",
                 "On-screen name plates"],
     ),
-    # Zicron: three self-initiated pieces (web app, marketing site, iOS concept). Labeled as such
-    # everywhere, as on Behance. All patient data in the slides is fictional.
+    # Zicron: a web app redesign, a website redesign and an iOS concept. Diana asked (2026-12-03) not to say
+    # "self-initiated"; keep wording that never claims Zicron was a client. Patient data is fictional.
     "zicron-workspace": dict(
         title="Zicron Workspace",
-        card_tag="Web app · self-initiated",
+        card_tag="Web app · 2026",
         card_line="A medical-records web app, reordered around the hearing date and the page behind every finding.",
         cover="card-zicron-workspace.jpg",
-        eyebrow="Web app redesign · self-initiated · 2026",
+        eyebrow="Web app redesign · 2026",
         h1="Everything was on the case screen. Nothing said what mattered.",
         lede="Zicron Workspace is the web app where attorneys and nurse consultants review medical records, see what a case needs and check where every finding came from. I started from the existing coded app: 18 links in the side navigation for a single case, findings cited with footnotes that had no page number, and the hearing date, the one that drives the work, mid-page in light grey at 2.54:1 contrast.",
         decision="<strong>The decision I’d defend:</strong> the content barely changed; the order and the weight did. Eighteen links became eight tabs under the name, the hearing became a countdown in the header, and every finding got a page chip that opens its source with the cited line marked. Checking a finding is now one click.",
-        facts=[("Type", "Self-initiated redesign of an existing web app"), ("Year", "2026"),
+        facts=[("Type", "Redesign of an existing web app"), ("Year", "2026"),
                ("Role", "Product designer: audit, IA, UI, responsive"), ("Scope", "Claims list, case overview, timeline, source viewer")],
         live=None,
         behance="https://www.behance.net/gallery/258992233/Zicron-Medical-Record-Review-Workspace",
@@ -178,14 +178,14 @@ PROJECTS = {
     ),
     "zicron-website": dict(
         title="Zicron website",
-        card_tag="Website · self-initiated",
+        card_tag="Website · 2026",
         card_line="Four visual styles and three prices for one service, rebuilt into one clear site.",
         cover="card-zicron-website.jpg",
-        eyebrow="Website redesign · self-initiated · 2026",
+        eyebrow="Website redesign · 2026",
         h1="One service, four visual styles and three different prices.",
         lede="Zicron turns medical records into chronologies for legal teams, with every finding tied to its page. Its marketing site didn’t say so clearly. I audited 25 public pages and logged 54 findings, 20 of them high severity. The site used four visual styles, had about 25 routes with only 7 reachable from home, and showed the same package at a different price on three pages.",
         decision="<strong>The decision I’d defend:</strong> show the real product on the home page. Right under a one-sentence hero sits the actual case screen, so a buyer sees what they get before reading about it. Behind it, a sitemap built around what people buy, and one pricing page that every service page matches.",
-        facts=[("Type", "Self-initiated redesign"), ("Year", "2026"),
+        facts=[("Type", "Website redesign"), ("Year", "2026"),
                ("Role", "Product designer: audit, sitemap, UI"), ("Scope", "Home, service pages and pricing, desktop and mobile")],
         live=None,
         behance="https://www.behance.net/gallery/259262377/Zicron-Website-Redesign-for-a-Medical-Records-Service",
