@@ -166,7 +166,7 @@ PROJECTS = {
                ("Role", "Product designer: audit, IA, UI, responsive"), ("Scope", "Claims list, case overview, timeline, source viewer")],
         live=None,
         behance="https://www.behance.net/gallery/258992233/Zicron-Medical-Record-Review-Workspace",
-        slides=["Zicron Workspace: a web app for reviewing medical records",
+        slides=["Zicron Workspace on a desk display: a web app for reviewing medical records",
                 "What Zicron Workspace is, and what the redesign changed",
                 "Click the page. See the proof.",
                 "The problem: the case screen I started from, with four issues marked",
@@ -236,7 +236,7 @@ COVER_ALT = {
     "america-coffee": "America Coffee bags",
     "stephen-a-smith": "The Stephen A. Smith Show thumbnail",
     "ueno": "Three Llegó ueno key visuals",
-    "zicron-workspace": "The Zicron Workspace case screen",
+    "zicron-workspace": "Zicron Workspace on a desk display",
     "zicron-website": "The redesigned Zicron website on a laptop",
     "zicron-ios": "The Zicron iOS app concept in a hand, on the Today screen",
 }
