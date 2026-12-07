@@ -2,3 +2,6 @@
 .DS_Store
 cv/applications/
 preview/
+
+# Private notes (outreach drafts): never pushed, the repo is public
+private/

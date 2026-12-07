@@ -248,5 +248,20 @@ strong { color: var(--ink); }
 /* Colors glide when switching, without animating on first load */
 .switching, .switching * { transition: background-color .45s ease, color .45s ease, border-color .45s ease !important; }
 @media (max-width: 420px) { .theme { width: 34px; height: 34px; } }
+/* ── Services page (/services, /servicios): not linked from the recruiter pages ── */
+.pkgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); align-items: start; }
+.pkg { display: flex; flex-direction: column; gap: 8px; padding: clamp(22px, 2.4vw, 30px); border-radius: 16px; background: var(--paper); border: 1.5px solid transparent; }
+.pkg.featured { border-color: var(--accent); }
+.pkg h3 { font-size: 22px; letter-spacing: -0.01em; }
+.pkg .price { font: 600 clamp(28px, 2.6vw, 36px)/1.1 'Outfit', sans-serif; letter-spacing: -0.02em; color: var(--ink); }
+.pkg .time { font-size: 14px; font-weight: 600; color: var(--accent-ink); }
+.pkg .line { margin-top: 6px; font-size: 16px; }
+.pkg ul { margin: 10px 0 0; padding: 16px 0 0 18px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--text); }
+.pkg .fit { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.care { margin-top: clamp(28px, 3vw, 40px); padding-top: 22px; border-top: 1px solid var(--line); font-size: 16px; max-width: 72ch; }
+.services-work { margin-top: clamp(20px, 2.4vw, 32px); }
+@media (max-width: 960px) { .pkgs { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .top nav .hide-sm { display: none; } }
+
 /* Relocation note: secondary to the city, so it sits a step smaller and quieter. */
 .reloc { font-size: .82em; font-weight: 500; color: var(--muted); }

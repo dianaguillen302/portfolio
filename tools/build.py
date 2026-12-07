@@ -253,10 +253,10 @@ SITE = "https://dianalafazan.com/"
 STATUS = '<span class="status"><i aria-hidden="true"></i>Available for full-time roles · Austin, TX <small class="reloc">· Open to relocating to Colorado</small></span>'
 
 
-def page(title, description, body, pre, path, image="share-product.jpg"):
+def page(title, description, body, pre, path, image="share-product.jpg", lang="en"):
     """path: the page's address under SITE; image: the link-preview picture in assets/img."""
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -485,6 +485,151 @@ def build_role(kind):
     return page(title, desc, body, pre, path, image)
 
 
+# ── Freelance services (/services in English, /servicios in Spanish) ─────────
+# Diana (2026-12-06): nothing on the recruiter pages links here. She shares these
+# links directly with business owners. Prices, timelines and the deposit were
+# approved by her on 2026-12-06. Proof uses real client sites only (not Zicron).
+SERVICES = {
+    "en": dict(
+        path="services/", other=("Español", "../servicios/"),
+        title="Websites for businesses — Diana Lafazan",
+        desc="Websites for small and growing businesses, designed and built by Diana Lafazan in Austin, TX, in English and Spanish.",
+        nav=("Packages", "Work", "Contact"),
+        status="Taking on website projects · Austin, TX &amp; remote",
+        h1="A website your customers can actually use, <em>designed and built by one person.</em>",
+        sub="Most small-business sites look fine and still lose the customer: no clear way to call, book or find you. I start with what your customers come to do, design around that, and build the site myself. No agency hand-off, one person answers for all of it. In English, Spanish, or both.",
+        btns=("See packages", "Email me"),
+        pk_head=("Packages", "Fixed price, agreed in writing before any work starts."),
+        packages=[
+            dict(name="Page refresh", price="from $900", time="About 1 week",
+                 line="One page that matters, usually the home or booking page, redesigned and rebuilt.",
+                 items=["A short review of your current site", "One page redesigned, desktop and phone", "Built and live on your site",
+                        "One round of changes"],
+                 fit="For a site that works but doesn’t bring in calls."),
+            dict(name="Launch site", price="from $1,800", time="2–3 weeks", featured=True,
+                 line="A complete 3–5 page site, written around what your customers need to find.",
+                 items=["Page plan built around your customers", "Design for desktop and phone", "Built in Framer and put live",
+                        "Contact, booking or quote form", "Basic Google setup so you can be found", "Two rounds of changes",
+                        "A short video on how to edit it yourself"],
+                 fit="For a business with no site, or one you’re embarrassed to share."),
+            dict(name="Brand + site", price="from $3,800", time="4–6 weeks",
+                 line="A logo and look that fit the business, then the site built on them.",
+                 items=["Logo and simple brand system", "Colors, type and a one-page guide", "Social and print starter files",
+                        "Everything in the Launch site"],
+                 fit="For a new business, or one that has outgrown its look."),
+        ],
+        care="<strong>Care plan, $150 a month.</strong> I keep the site updated, make small changes when you need them and fix anything that breaks. I still maintain the Automotor site I built in 2025.",
+        work_head=("Sites I’ve designed and built", "Live sites for real clients, designed, built and still maintained by me."),
+        how_steps=[("A short call", "Twenty minutes, free. You tell me about the business and your customers; I tell you honestly whether I’m the right fit."),
+                   ("A fixed quote", "One price and one date, in writing, before any work starts. Half to start, half at launch."),
+                   ("Designed, built, live", "You see the design before I build it. When it’s live, the site and the accounts are yours, not mine.")],
+        hire_h2="Tell me about your business.",
+        meta="Send me your current site, or just what you do. I reply the same day, in English or Spanish. Austin, TX · 9+ years in design · built in Framer, editable by you.",
+        subject="Website%20project",
+    ),
+    "es": dict(
+        path="servicios/", other=("English", "../services/"),
+        title="Sitios web para negocios — Diana Lafazan",
+        desc="Sitios web para negocios, diseñados y construidos por Diana Lafazan en Austin, TX, en español e inglés.",
+        nav=("Paquetes", "Trabajos", "Contacto"),
+        status="Tomando proyectos web · Austin, TX y remoto",
+        h1="Un sitio web que tus clientes realmente pueden usar, <em>diseñado y construido por una sola persona.</em>",
+        sub="Muchos sitios de negocios se ven bien y aun así pierden al cliente: no hay forma clara de llamar, reservar o encontrarte. Empiezo por lo que tus clientes vienen a hacer, diseño alrededor de eso y construyo el sitio yo misma, sin pasarlo de mano en mano. En español, en inglés o en los dos.",
+        btns=("Ver paquetes", "Escríbeme"),
+        pk_head=("Paquetes", "Precio fijo, acordado por escrito antes de empezar."),
+        packages=[
+            dict(name="Renovar una página", price="desde $900", time="Alrededor de 1 semana",
+                 line="La página que más importa, normalmente el inicio o la de reservas, rediseñada y reconstruida.",
+                 items=["Una revisión corta de tu sitio actual", "Una página rediseñada, en computadora y celular", "Construida y publicada en tu sitio",
+                        "Una ronda de cambios"],
+                 fit="Para un sitio que funciona pero no trae llamadas."),
+            dict(name="Sitio completo", price="desde $1,800", time="2–3 semanas", featured=True,
+                 line="Un sitio de 3 a 5 páginas, escrito alrededor de lo que tus clientes necesitan encontrar.",
+                 items=["Plan de páginas pensado en tus clientes", "Diseño para computadora y celular", "Construido en Framer y publicado",
+                        "Formulario de contacto, reserva o cotización", "Configuración básica de Google para que te encuentren", "Dos rondas de cambios",
+                        "Un video corto para que lo edites tú"],
+                 fit="Para un negocio sin sitio, o con uno que no te animas a compartir."),
+            dict(name="Marca + sitio", price="desde $3,800", time="4–6 semanas",
+                 line="Un logo y una imagen a la medida del negocio, y el sitio construido sobre ellos.",
+                 items=["Logo y sistema de marca simple", "Colores, tipografía y una guía de una página", "Archivos base para redes e impresión",
+                        "Todo lo del Sitio completo"],
+                 fit="Para un negocio nuevo, o uno que ya superó su imagen."),
+        ],
+        care="<strong>Plan de mantenimiento, $150 al mes.</strong> Mantengo el sitio al día, hago cambios pequeños cuando los necesites y arreglo lo que falle. Sigo manteniendo el sitio de Automotor que construí en 2025.",
+        work_head=("Sitios que diseñé y construí", "Sitios publicados para clientes reales, diseñados, construidos y mantenidos por mí."),
+        how_steps=[("Una llamada corta", "Veinte minutos, gratis. Me cuentas del negocio y de tus clientes; te digo con honestidad si soy la persona indicada."),
+                   ("Un precio fijo", "Un precio y una fecha, por escrito, antes de empezar. La mitad al inicio, la mitad al publicar."),
+                   ("Diseñado, construido, publicado", "Ves el diseño antes de que lo construya. Cuando está publicado, el sitio y las cuentas son tuyos, no míos.")],
+        hire_h2="Cuéntame de tu negocio.",
+        meta="Mándame tu sitio actual, o simplemente a qué te dedicas. Respondo el mismo día, en español o en inglés. Austin, TX · más de 9 años en diseño · hecho en Framer, editable por ti.",
+        subject="Proyecto%20de%20sitio%20web",
+    ),
+}
+
+
+def build_services(lang):
+    s = SERVICES[lang]
+    pre = "../"
+    nav_pk, nav_work, nav_contact = s["nav"]
+    mail = f"mailto:{EMAIL}?subject={s['subject']}"
+    pkgs = []
+    for p in s["packages"]:
+        items = "".join(f"<li>{i}</li>" for i in p["items"])
+        cls = "pkg featured" if p.get("featured") else "pkg"
+        pkgs.append(f"""          <article class="{cls}">
+            <h3>{p["name"]}</h3>
+            <p class="price">{p["price"]}</p>
+            <p class="time">{p["time"]}</p>
+            <p class="line">{p["line"]}</p>
+            <ul>{items}</ul>
+            <p class="fit">{p["fit"]}</p>
+          </article>""")
+    other_lang = "es" if lang == "en" else "en"
+    body = f"""  <header class="top">
+    <a class="mark" href="{pre}">Diana Lafazan</a>
+    <div class="right">
+      <nav aria-label="Main"><a href="#packages">{nav_pk}</a><a class="hide-sm" href="#work">{nav_work}</a><a href="{s["other"][1]}" lang="{other_lang}">{s["other"][0]}</a><a class="hide-sm" href="#contact">{nav_contact}</a></nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode">{THEME_ICONS}</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <span class="status"><i aria-hidden="true"></i>{s["status"]}</span>
+      <h1>{s["h1"]}</h1>
+      <p class="sub">{s["sub"]}</p>
+      <div class="actions">
+        <a class="btn" href="#packages">{s["btns"][0]} <span aria-hidden="true">↓</span></a>
+        <a class="link" href="{mail}">{s["btns"][1]} ↗</a>
+      </div>
+    </section>
+    <section id="packages">
+      <div class="group">
+        <div class="group-head">
+          <div><h2>{s["pk_head"][0]}</h2></div>
+          <p>{s["pk_head"][1]}</p>
+        </div>
+        <div class="pkgs">
+{chr(10).join(pkgs)}
+        </div>
+        <p class="care">{s["care"]}</p>
+      </div>
+    </section>
+    <section id="work" class="services-work">
+{group("product", "", s["work_head"][0], s["work_head"][1], ["automotor", "empedril"], pre)}
+    </section>
+{how(s["how_steps"])}
+    <section class="contact" id="contact">
+      <h2>{s["hire_h2"]}</h2>
+      <a class="email" href="{mail}">{EMAIL}</a>
+      <div class="links">
+        <a class="link" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <p class="meta">{s["meta"]}</p>
+    </section>
+  </main>"""
+    return page(s["title"], s["desc"], body, pre, s["path"], lang=lang)
+
+
 BACK_SCRIPT = """<script>
   // "Back" returns to whichever page sent the visitor (home, /brand or /digital).
   document.querySelectorAll('[data-back]').forEach(function (a) {
@@ -575,6 +720,8 @@ def main():
         "digital/index.html": build_role("digital"),
         "work/index.html": REDIRECT,
         "404.html": build_404(),
+        "services/index.html": build_services("en"),
+        "servicios/index.html": build_services("es"),
     }
     for slug in PROJECTS:
         out[f"work/{slug}.html"] = build_project(slug)
