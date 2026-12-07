@@ -404,7 +404,7 @@ def contact(h2, cvs, pre):
 # ── Numbers rows: trust and results first, scope second ──
 NUMS_HOME = [("4 sites shipped", "Designed, built and maintained for one client group since 2024"),
              ("13,000", "Visitors a month on Automotor; the quote page is the most visited after home"),
-             ("13 years", "Product, brand, campaign and broadcast design"),
+             ("9+ years", "Product, brand, campaign and broadcast design, professionally since 2017"),
              ("2 continents", "Designing for audiences in South America and the United States")]
 NUMS_DIGITAL = [("4 sites shipped", "Designed, built and maintained for one client group since 2024"),
                 ("13,000", "Visitors a month on Automotor; the quote page is the most visited after home"),
@@ -412,7 +412,7 @@ NUMS_DIGITAL = [("4 sites shipped", "Designed, built and maintained for one clie
                 ("9 brands", "Behind one navigation, organized by what visitors came to do")]
 NUMS_BRAND = [("44 SKUs", "From 22 label designs, one system, all in production"),
               ("7 accounts", "At once, as part of Malka Media’s design team"),
-              ("13 years", "Brand, campaign and broadcast design"),
+              ("9+ years", "Brand, campaign and broadcast design, professionally since 2017"),
               ("2 continents", "Designing for audiences in South America and the United States")]
 
 HOW_DIGITAL = [("Ask who arrives", "Every project starts by mapping who lands here and what they came to do."),
@@ -442,17 +442,17 @@ def build_home():
         header("./"),
         "  <main>",
         hero("I design products around what people came to do, <em>and ship them myself.</em>",
-             "Product designer. Research, structure and interface, then I build it and put it live, with 13 years of brand work behind the craft.",
+             "Product designer. Research, structure and interface, then I build it and put it live, with a background in brand and campaign design.",
              CV_UX, ""),
         work,
         proof(NUMS_HOME),
         how(HOW_DIGITAL),
-        about("Thirteen years of craft, now pointed at products.", ""),
+        about("A brand designer’s eye, now pointed at products.", ""),
         contact("Have a product or a brand to get right?", [("CV · Product", CV_UX), ("CV · Brand", CV_BRAND)], ""),
         "  </main>",
     ])
     return page("Diana Lafazan — Product Designer",
-                "Diana Lafazan is a product designer in Austin, TX who takes products from the first research question to a live site, backed by 13 years of brand and campaign design.",
+                "Diana Lafazan is a product designer in Austin, TX who takes products from the first research question to a live site, backed by 9+ years of brand and campaign design.",
                 body, "", "")
 
 
@@ -461,23 +461,23 @@ def build_role(kind):
     pre = "../"
     if kind == "brand":
         h = hero("Brands that hold together <em>on the shelf, on screen and on the street.</em>",
-                 "Thirteen years of identity, packaging, campaign and broadcast design in the U.S. and Latin America. I do my best work inside a brand, at volume: a pay-per-view campaign in every format, a weekly show with a new guest cast every episode, a 44&#8209;SKU coffee line.",
+                 "Identity, packaging, campaign and broadcast design in the U.S. and Latin America. I do my best work inside a brand, at volume: a pay-per-view campaign in every format, a weekly show with a new guest cast every episode, a 44&#8209;SKU coffee line.",
                  CV_BRAND, pre)
         g = group("brand", "", "Brand &amp; campaign", BRAND_INTRO, BRAND, pre, lazy=False,
                   path=path_row("Want the whole picture?", [("Brand CV ↓", CV_BRAND, False), ("More on Behance ↗", BEHANCE, True)]))
-        rest = [proof(NUMS_BRAND), how(HOW_BRAND), about("Thirteen years inside brands, from the shelf to live TV.", pre),
+        rest = [proof(NUMS_BRAND), how(HOW_BRAND), about("Inside brands, from the shelf to live TV.", pre),
                 contact("Hiring a designer who keeps the brand right at volume?", [("Download CV", CV_BRAND)], pre)]
         path, image = "brand/", "share-brand.jpg"
         title, desc = "Diana Lafazan — Brand &amp; Graphic Designer", "Brand, packaging, campaign and broadcast design by Diana Lafazan: Showtime, ueno Bank, America Coffee, The Stephen A. Smith Show."
     else:
         h = hero("I design products around what people came to do, <em>and ship them myself.</em>",
-                 "From the first question (who arrives, and why) to a site people actually use, without handing it off. Four live sites for one client group since 2024, on top of 13 years of brand and campaign design.",
+                 "From the first question (who arrives, and why) to a site people actually use, without handing it off. Four live sites for one client group since 2024, on top of 9+ years of brand and campaign design.",
                  CV_UX, pre)
         also = ('Also for the same group: <a class="out" href="https://carmotor.com.py" target="_blank" rel="noopener">Carmotor ↗</a> '
                 "heavy machinery and trucks, with quote and service-booking routes.")
         g = group("product", "", "Product &amp; web", PRODUCT_INTRO, PRODUCT, pre, lazy=False,
                   path=f'\n        <div class="path"><span>{also}</span><a href="{pre}{CV_UX}" download>Product CV ↓</a></div>')
-        rest = [proof(NUMS_DIGITAL), how(HOW_DIGITAL), about("Thirteen years of craft, now pointed at products.", pre),
+        rest = [proof(NUMS_DIGITAL), how(HOW_DIGITAL), about("A brand designer’s eye, now pointed at products.", pre),
                 contact("Hiring a product designer who ships?", [("Download CV", CV_UX)], pre)]
         path, image = "digital/", "share-product.jpg"
         title, desc = "Diana Lafazan — Product Designer", "Product and web design by Diana Lafazan: the Zicron medical-records web app, and the Automotor and Empedril sites she designed and built."
