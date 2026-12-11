@@ -450,7 +450,7 @@ def build_home():
         header("./"),
         "  <main>",
         hero("I design web apps and websites, <em>and I build the websites too.</em>",
-             "I’m a product designer. I do the research and the interface, and I build client sites in Framer and launch them myself. My background is in brand and campaign design.",
+             "I’m a product designer with a background in brand and campaigns. I research, design and build, so I can take a project from the first idea to launch.",
              CV_UX, ""),
         work,
         proof(NUMS_HOME),
