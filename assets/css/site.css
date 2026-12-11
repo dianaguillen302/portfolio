@@ -171,6 +171,7 @@ strong { color: var(--ink); }
 .project-head .actions { margin-top: 28px; }
 .slides { display: flex; flex-direction: column; gap: clamp(16px, 2.4vw, 28px); padding-top: clamp(32px, 4vw, 56px); }
 .slides img, .slides video { width: 100%; border-radius: 6px; background: var(--card); }
+.slides video { height: auto; }
 .slides figure { margin: 0; }
 .slides figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 .slides .onair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); }

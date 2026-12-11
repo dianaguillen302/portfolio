@@ -29,12 +29,12 @@ PROJECTS = {
     "automotor": dict(
         title="Automotor",
         card_tag="Website · 2025",
-        card_line="Nine vehicle brands, rebuilt around what each visitor came to do.",
+        card_line="Nine vehicle brands, and a site that used to have no menu.",
         cover="card-automotor.jpg",
-        eyebrow="Website · Framer build · live in production",
-        h1="Nine vehicle brands, three audiences, and a site built for none of them.",
-        lede="Automotor is Paraguay’s multi-brand vehicle group. Its site was a full-screen brand carousel with no menu: no route to book a service, no way to find a branch. I mapped who actually arrives (buyers, owners and authorized workshops), took two structural questions back to the client, then designed the site in Figma and built it in Framer myself.",
-        decision="<strong>The decision I’d defend:</strong> navigation named by intent, not by department (“¡Quiero el mío!”, “Soy cliente”, “Talleres”), with the two logins kept separate so nobody has to identify themselves before the site can help them. I still maintain the site: it now gets 13,000 visitors a month, and the quote page is the most visited after home.",
+        eyebrow="Website · Framer build · live",
+        h1="Automotor had nine vehicle brands on its site and no menu.",
+        lede="The old site for Paraguay’s multi-brand vehicle group was a full-screen carousel, with no way to book a service or find a branch. I worked out who actually visits (buyers, owners and authorized workshops), took two questions about the structure back to the client, then designed the site in Figma and built it in Framer.",
+        decision="Buyers click “¡Quiero el mío!” (I want mine), owners “Soy cliente” (I’m a customer) and workshops “Talleres.” The two logins stay separate, so nobody has to say who they are first. I still maintain the site. It gets 13,000 visitors a month, and the quote page is the most visited after home.",
         facts=[("Client", "Automotor Paraguay (Grupo BOGA)"), ("Year", "2025"),
                ("Role", "Sole designer: research, IA, UI, Framer build"), ("Scope", "9 brands · 21 branch pages · 4 cities")],
         live=("automotor.com.py", "https://automotor.com.py"),
@@ -51,12 +51,12 @@ PROJECTS = {
     "showtime": dict(
         title="Showtime Boxing",
         card_tag="Campaign · 2023",
-        card_line="A pay-per-view campaign system, from countdown to fight night.",
+        card_line="Countdowns, live-stream slates and result cards for a pay-per-view fight.",
         cover="card-showtime.jpg",
         eyebrow="Campaign & broadcast · Malka Media",
-        h1="Spence Jr vs Crawford: selling a pay-per-view over a month, not a night.",
-        lede="July 29, 2023: two unbeaten champions, one undisputed welterweight title, sold on Showtime pay-per-view. Fans had to feel the fight getting closer every week, and every live stream had to look like the same event.",
-        decision="<strong>The decision I’d defend:</strong> treat it as a system, not a poster. Countdowns, fighter stats, live-stream slates and result cards in every format, with win and loss versions ready before fight night, so the only live step was dropping in a photo.",
+        h1="A month of graphics leading up to Spence Jr vs Crawford.",
+        lede="On July 29, 2023, two unbeaten champions fought for the undisputed welterweight title on Showtime pay-per-view. I was a senior designer on the team of three at Malka Media, and we had to make the fight feel closer every week.",
+        decision="We built templates for the countdowns, fighter stats, slates and result cards. Win and loss versions were ready before fight night, so all that was left to do live was drop in a photo.",
         facts=[("Client", "Showtime PPV & Premier Boxing Champions, via Malka Media"), ("Year", "2023"),
                ("Role", "Senior designer, in a design team of three at Malka Media"), ("Scope", "Countdown, live-stream slates and fight-week social")],
         live=None,
@@ -71,12 +71,12 @@ PROJECTS = {
     "america-coffee": dict(
         title="America Coffee Co.",
         card_tag="Packaging · 2024",
-        card_line="A label system that lets 22 designs cover 44 SKUs.",
+        card_line="New bags for 8 blends and 14 single origins.",
         cover="card-america.jpg",
         eyebrow="Rebrand & packaging · in production",
-        h1="22 coffees, 44 SKUs, one system on the shelf.",
-        lede="America Coffee Co. is a U.S. coffee brand that needed a rebrand able to carry its whole line: 8 blends and 14 single origins, each sold whole bean and ground. Every bag had to read as one company, and a shopper still had to find their coffee at a glance.",
-        decision="<strong>The decision I’d defend:</strong> whole bean and ground differ by a single line of text, so 22 designs cover all 44 SKUs. When the line grew to pods and 5 lb bags, the system took them with no new rules.",
+        h1="22 coffees, 44 SKUs, and only 22 labels to design.",
+        lede="America Coffee Co., a U.S. brand, needed a rebrand that would cover everything it sells: 8 blends and 14 single origins, each in whole bean and ground. I made the blends dark and the single origins cream, so you can tell them apart quickly.",
+        decision="Whole bean and ground use the same design with one line of text changed, which is how 22 designs cover 44 SKUs. Pods and 5 lb bags came later and fit the same rules.",
         facts=[("Client", "America Coffee Co."), ("Year", "2024"),
                ("Role", "Sole designer: identity, label system, production files"), ("Scope", "22 coffees × 2 formats = 44 SKUs")],
         live=None,
@@ -92,12 +92,12 @@ PROJECTS = {
     "empedril": dict(
         title="Empedril",
         card_tag="Website · 2024",
-        card_line="A 1971 agro group, presented as one family.",
+        card_line="A website for a family group that’s farmed the same land since 1971.",
         cover="card-empedril.jpg",
         eyebrow="Website · Framer build · live since February 2024",
-        h1="A family agro group that read like four companies.",
-        lede="Empedril has farmed the same Paraguayan land since 1971, across agriculture, livestock, real estate and finance. Four business lines and two audiences made it read like a conglomerate with no center. It needed to read as one family.",
-        decision="<strong>The decision I’d defend:</strong> real photographs of the company’s own fields, no generated images, because the site’s whole argument is “this land is ours.”",
+        h1="The family comes first on this site, then its four businesses.",
+        lede="Empedril started farming this land in Paraguay in 1971, and the group now covers agriculture, livestock, real estate and finance. It was coming across as a conglomerate, so I start the site with the family and its history.",
+        decision="The photos are of the company’s own fields. The site is basically saying “this land is ours,” so I didn’t want any generated images in it.",
         facts=[("Client", "Empedril (J3 group)"), ("Launched", "February 2024"),
                ("Role", "Sole designer: art direction, IA, UI, photo direction, Framer build"), ("Scope", "Corporate site · 4 business lines")],
         live=("empedril.com.py", "https://empedril.com.py"),
@@ -110,12 +110,12 @@ PROJECTS = {
     "ueno": dict(
         title="ueno Bank · Llegó ueno",
         card_tag="App campaign · 2022",
-        card_line="Three people who work for themselves, one system, one app.",
+        card_line="Showing people who work for themselves what a bank app does for them.",
         cover="card-ueno.jpg",
         eyebrow="App campaign · in-house team",
-        h1="A gardener, a cook and a DJ, and what a bank app does for each of them.",
-        lede="Once ueno, a Paraguayan digital bank, was live, the job changed: show people who work for themselves what the app does for them. As a senior designer on the in-house team, I designed the campaign’s key visuals, app screen mockups and social pieces.",
-        decision="<strong>The decision I’d defend:</strong> one system for three people. Each gets a line about their own work and one thing ueno sorts out on the phone. The photo carries the person, the brand circle carries the message, and one shared offer, a pre-approved loan, ties all three into one campaign.",
+        h1="A bank campaign with a gardener, a cook and a DJ.",
+        lede="ueno is a digital bank in Paraguay, and this campaign was for people who work for themselves. As a senior designer on the in-house team, I did the key visuals, app screen mockups and social pieces.",
+        decision="Each person gets a line about their own work and one thing ueno sorts out on the phone. The message always sits in the brand circle, and all three share one offer, a pre-approved loan.",
         facts=[("Client", "ueno Bank, Paraguay"), ("Campaign", "“Llegó ueno”"),
                ("Role", "Senior designer, in-house team"), ("Scope", "Key visuals, app screen mockups, social")],
         live=None,
@@ -131,19 +131,19 @@ PROJECTS = {
     "stephen-a-smith": dict(
         title="The Stephen A. Smith Show",
         card_tag="Broadcast · 2023",
-        card_line="One weekly package, a new guest cast every episode.",
+        card_line="Thumbnails, name plates and social graphics for a weekly show.",
         cover="card-sas.jpg",
         eyebrow="Weekly series design · Malka Media",
-        h1="A new guest cast every week, one lockup that never moves.",
-        lede="The Stephen A. Smith Show is a weekly sports and culture show produced by Malka Media for YouTube and podcast. I designed the episodic graphics package across a season: thumbnails, on-screen name plates and social assets. The constraint was cadence and click-through: a new episode every week, and a thumbnail that had to earn the click in a feed.",
-        decision="<strong>The decision I’d defend:</strong> twelve consecutive episodes from one master file. The purple field and the show lockup never move; the guest cutouts are rebuilt weekly. Consistency is the product; the variation is the work.",
+        h1="New guests every week on The Stephen A. Smith Show.",
+        lede="Malka Media produced this sports and culture show for YouTube and podcast. I was a senior designer on their team and did the thumbnails, on-screen name plates and social assets across a season. There was a new episode every week, and each thumbnail had to make someone scrolling want to watch.",
+        decision="I did twelve episodes in a row from one master file. The purple background and the show logo stay put, and the guest cutouts get rebuilt every week.",
         facts=[("Client", "The Stephen A. Smith Show, via Malka Media"), ("Year", "2023"),
                ("Role", "Senior designer, as part of Malka Media’s design team"), ("Scope", "Weekly thumbnails, podcast art, name plates")],
         live=None,
         behance="https://www.behance.net/gallery/255116809/The-Stephen-A-Smith-Show-Weekly-Series-Design",
         onair=[("onair-interview.webp", "The Stephen A. Smith Show on air: Stephen A. Smith and Jesse Palmer side by side, with the show logo and name bars"),
                ("onair-open.webp", "The Stephen A. Smith Show open on air")],
-        onair_caption="On air: the interview layout and show open, designed as part of Malka Media’s design team.",
+        onair_caption="The interview layout and show open on air, designed as part of Malka Media’s design team.",
         slides=["The Stephen A. Smith Show thumbnails",
                 "The system: one master file",
                 "Special episodes",
@@ -156,12 +156,12 @@ PROJECTS = {
     "zicron-workspace": dict(
         title="Zicron Workspace",
         card_tag="Web app · 2026",
-        card_line="A medical-records web app, reordered around the hearing date and the page behind every finding.",
+        card_line="A medical-records web app, redesigned so every finding opens the page it came from.",
         cover="card-zicron-workspace.jpg",
         eyebrow="Web app redesign · 2026",
-        h1="Everything was on the case screen. Nothing said what mattered.",
-        lede="Zicron Workspace is the web app where attorneys and nurse consultants review medical records, see what a case needs and check where every finding came from. I started from the existing coded app: 18 links in the side navigation for a single case, findings cited with footnotes that had no page number, and the hearing date, the one that drives the work, mid-page in light grey at 2.54:1 contrast.",
-        decision="<strong>The decision I’d defend:</strong> the content barely changed; the order and the weight did. Eighteen links became eight tabs under the name, the hearing became a countdown in the header, and every finding got a page chip that opens its source with the cited line marked. Checking a finding is now one click.",
+        h1="The hearing date was in light gray, halfway down the page.",
+        lede="Attorneys and nurse consultants use this web app to review medical records and check where each finding came from. In the coded version I started from, one case had 18 links in the side navigation, the footnotes had no page numbers, and the date that drives all the work was set at 2.54:1 contrast.",
+        decision="The content barely changed. In my version the hearing is a countdown in the header and the 18 links are eight tabs. Click the page number on a finding and the source opens with the cited line marked.",
         facts=[("Type", "Redesign of an existing web app"), ("Year", "2026"),
                ("Role", "Product designer: audit, IA, UI, responsive"), ("Scope", "Claims list, case overview, timeline, source viewer")],
         live=None,
@@ -179,12 +179,12 @@ PROJECTS = {
     "zicron-website": dict(
         title="Zicron website",
         card_tag="Website · 2026",
-        card_line="Four visual styles and three prices for one service, rebuilt into one clear site.",
+        card_line="An audit and redesign of a site with three prices for the same package.",
         cover="card-zicron-website.jpg",
         eyebrow="Website redesign · 2026",
-        h1="One service, four visual styles and three different prices.",
-        lede="Zicron turns medical records into chronologies for legal teams, with every finding tied to its page. Its marketing site didn’t say so clearly. I audited 25 public pages and logged 54 findings, 20 of them high severity. The site used four visual styles, had about 25 routes with only 7 reachable from home, and showed the same package at a different price on three pages.",
-        decision="<strong>The decision I’d defend:</strong> show the real product on the home page. Right under a one-sentence hero sits the actual case screen, so a buyer sees what they get before reading about it. Behind it, a sitemap built around what people buy, and one pricing page that every service page matches.",
+        h1="The same package had a different price on three pages.",
+        lede="Zicron turns medical records into chronologies for legal teams, with every finding tied to its page. You couldn’t easily tell from its marketing site. I audited 25 public pages and logged 54 findings, 20 of them high severity. There were four visual styles, and you could only reach 7 of about 25 routes from home.",
+        decision="In my redesign, the actual case screen is right under the first sentence on the home page, so buyers see the product before they read about it. The sitemap follows what people buy, and there’s one pricing page that every service page matches.",
         facts=[("Type", "Website redesign"), ("Year", "2026"),
                ("Role", "Product designer: audit, sitemap, UI"), ("Scope", "Home, service pages and pricing, desktop and mobile")],
         live=None,
@@ -202,12 +202,12 @@ PROJECTS = {
     "zicron-ios": dict(
         title="Zicron on the go",
         card_tag="iOS concept · 2026",
-        card_line="A phone companion for the few things nurse consultants check between meetings.",
+        card_line="A concept for the few things nurse consultants check between meetings.",
         cover="card-zicron-ios.jpg",
         eyebrow="iOS app concept · 2026",
-        h1="The review happens at a desk. The phone only needs four jobs.",
-        lede="Nurse consultants do the real review at a desk, with the full record open. Between meetings they check the same few things on a phone. The coded web app already worked at 390px, but in desk order: actions and tabs before the case, and the source page a long scroll away from the finding it proves. So I asked what a phone should do on its own, and left the rest to the desk.",
-        decision="<strong>The decision I’d defend:</strong> four jobs and nothing else up front: see what’s due, know where a case stands, check one finding against its page, and know what’s missing before a hearing. A finding’s page opens in a sheet over the case, with Looks right and Flag at thumb height. On a foldable, the sheet becomes a pane beside the case.",
+        h1="What does a medical-records app need to do on a phone?",
+        lede="Nurse consultants do the real review at a desk, but between meetings they check the same few things on a phone. The coded web app already worked at 390px, but in desk order, so the source page was a long scroll from the finding it proves. This app is a concept, and I haven’t tested it with users yet.",
+        decision="I kept it to four jobs: see what’s due, know where a case stands, check a finding against its page, and know what’s missing before a hearing. The page opens in a sheet over the case, with Looks right and Flag near your thumb, or beside the case on a foldable.",
         facts=[("Type", "Concept, not yet tested with users"), ("Year", "2026"),
                ("Role", "Product designer (UX/UI)"), ("Scope", "5 core screens, plus a foldable layout")],
         live=None,
@@ -222,12 +222,20 @@ PROJECTS = {
                 "Checking a finding against its source page",
                 "The app folded and open on a foldable phone",
                 "Between meetings: what’s due today, in one look"],
+        # video: plays after slide number `after` (a silent loop; site.js starts it when it scrolls into view).
+        video=dict(after=6, src="wireframe-reveal.mp4", poster="wireframe-reveal.jpg",
+                   alt="A row of gray wireframes slides past; each one turns into the finished screen as it reaches the phone in the middle"),
     ),
 }
 
 
 # Card titles where the short name differs from the project title.
 CARD_TITLE = {"showtime": "Spence Jr vs Crawford", "ueno": "ueno · Llegó ueno", "zicron-ios": "Zicron iOS app"}
+# Card text for the Spanish services page.
+CARD_ES = {
+    "automotor": dict(card_tag="Sitio web · 2025", card_line="Nueve marcas de vehículos, y un sitio que antes no tenía menú."),
+    "empedril": dict(card_tag="Sitio web · 2024", card_line="El sitio de un grupo familiar que trabaja la misma tierra desde 1971."),
+}
 # Clean cover crops (no title baked in), in assets/img/covers/<slug>.webp
 COVER_ALT = {
     "automotor": "Automotor website on desktop and phone",
@@ -238,7 +246,7 @@ COVER_ALT = {
     "ueno": "Three Llegó ueno key visuals",
     "zicron-workspace": "Zicron Workspace on a desk display",
     "zicron-website": "The redesigned Zicron website on a laptop",
-    "zicron-ios": "The Zicron iOS app concept in a hand, on the Today screen",
+    "zicron-ios": "The Zicron app on a foldable phone: closed with a notification, and open with a case beside its source page",
 }
 
 # The first project in a chapter runs full width (WIDE): the strongest piece leads.
@@ -307,8 +315,8 @@ def header(home):
   </header>"""
 
 
-def card(slug, pre, lazy=True):
-    p = PROJECTS[slug]
+def card(slug, pre, lazy=True, lang="en"):
+    p = {**PROJECTS[slug], **(CARD_ES[slug] if lang == "es" else {})}
     title = CARD_TITLE.get(slug, p["title"])
     load = ' loading="lazy"' if lazy else ""
     cls = "work wide" if slug in WIDE else "work"
@@ -319,8 +327,8 @@ def card(slug, pre, lazy=True):
           </a>"""
 
 
-def group(kind, num, title, intro, slugs, pre, path="", lazy=True):
-    cards = "\n".join(card(s, pre, lazy) for s in slugs)
+def group(kind, num, title, intro, slugs, pre, path="", lazy=True, lang="en"):
+    cards = "\n".join(card(s, pre, lazy, lang) for s in slugs)
     n = f'<span class="num">{num}</span>' if num else ""
     return f"""      <div class="group {kind}">
         <div class="group-head">
@@ -367,12 +375,12 @@ def how(steps):
 
 
 ABOUT_PARAS = [
-    "I started in packaging and 3D, ran brand systems and national campaigns at agencies in Asunción, spent two years as senior designer at ueno Bank, then designed broadcast in California at Malka Media. Now I design and ship digital products end to end.",
-    "That path wasn’t a detour: it’s why I work inside real constraints, hold a whole system in view, and make things land fast. In English and Spanish.",
+    "I’ve designed brands and national campaigns at agencies in Asunción. I was a senior designer at ueno Bank, and later at Malka Media in California, where I worked on a Showtime title fight and a weekly sports show.",
+    "Now I design digital products and build websites. I work in English and Spanish.",
 ]
 EDU = ("Master’s in Art Direction, Barcelona H. School of Design, 2021<br>"
        "Industrial Design, Graphic Design specialization, National University of Asunción, 2020<br>"
-       "Google UX Design Certificate, 2025 – in progress")
+       "Google UX Design Certificate, started 2025, in progress")
 
 
 def about(h2, pre):
@@ -403,27 +411,27 @@ def contact(h2, cvs, pre):
 
 # ── Numbers rows: trust and results first, scope second ──
 NUMS_HOME = [("4 sites shipped", "Designed, built and maintained for one client group since 2024"),
-             ("13,000", "Visitors a month on Automotor; the quote page is the most visited after home"),
-             ("9+ years", "Product, brand, campaign and broadcast design, professionally since 2017"),
-             ("2 continents", "Designing for audiences in South America and the United States")]
+             ("13,000", "Visitors a month on Automotor. The quote page is the most visited after home"),
+             ("9+ years", "Working in product, brand, campaign and broadcast design, since 2017"),
+             ("2 continents", "I’ve designed for people in South America and the United States")]
 NUMS_DIGITAL = [("4 sites shipped", "Designed, built and maintained for one client group since 2024"),
-                ("13,000", "Visitors a month on Automotor; the quote page is the most visited after home"),
-                ("21 pages", "From one branch template, across four cities"),
-                ("9 brands", "Behind one navigation, organized by what visitors came to do")]
-NUMS_BRAND = [("44 SKUs", "From 22 label designs, one system, all in production"),
-              ("7 accounts", "At once, as part of Malka Media’s design team"),
-              ("9+ years", "Brand, campaign and broadcast design, professionally since 2017"),
-              ("2 continents", "Designing for audiences in South America and the United States")]
+                ("13,000", "Visitors a month on Automotor. The quote page is the most visited after home"),
+                ("21 pages", "Automotor’s branches in four cities, all made from one template"),
+                ("9 brands", "Sharing one menu on the Automotor site")]
+NUMS_BRAND = [("44 SKUs", "Covered by 22 label designs for America Coffee Co., all in production"),
+              ("7 accounts", "At the same time, as part of Malka Media’s design team"),
+              ("9+ years", "Working in brand, campaign and broadcast design, since 2017"),
+              ("2 continents", "I’ve designed for people in South America and the United States")]
 
-HOW_DIGITAL = [("Ask who arrives", "Every project starts by mapping who lands here and what they came to do."),
-               ("Send the hard questions back", "Structural questions go to the client before any screen exists, because the answers change the navigation."),
-               ("Own it to production", "I build and launch what I design, so I’m accountable for how it works in the world, not just in the file.")]
-HOW_BRAND = [("Read the brand first", "I work from what the brand has already published, and put the invention into structure and pacing."),
-             ("Design the system, then the piece", "Templates and rules do the repetitive work, so the craft goes where it shows."),
-             ("Own it to production", "Production files, broadcast templates ready before air, walls measured on site. Accountable for how it looks in the world.")]
+HOW_DIGITAL = [("Find out who’s visiting", "First I work out who comes to the site and what they’re there to do."),
+               ("Ask the client early", "I bring up questions about structure before I design any screens, because the answers change the menu."),
+               ("Build it too", "I build and launch the client sites I design, so if something doesn’t work once it’s live, that’s on me.")]
+HOW_BRAND = [("Read the brand first", "I start from what the brand has already published, and build on that."),
+             ("Set up the templates", "They take care of the repetitive work, so I can spend my time on the parts people see."),
+             ("Stay through production", "I make the production files and have broadcast templates ready before air. For walls, I measure on site.")]
 
-PRODUCT_INTRO = "Web apps and sites people use to get something done. Researched and designed by me; the client sites, built and shipped by me too."
-BRAND_INTRO = "Identity, packaging and broadcast systems that hold up at volume, on the shelf, on screen and on air."
+PRODUCT_INTRO = "Web apps and websites. I did the research and design on all of these, and I also built and launched the client sites."
+BRAND_INTRO = "The coffee bags I did on my own. The fight, the weekly show and the bank campaign I did as part of a team."
 
 
 # ── Pages ───────────────────────────────────────────────────────────────────
@@ -441,18 +449,18 @@ def build_home():
     body = "\n".join([
         header("./"),
         "  <main>",
-        hero("I design products around what people came to do, <em>and ship them myself.</em>",
-             "Product designer. Research, structure and interface, then I build it and put it live, with a background in brand and campaign design.",
+        hero("I design web apps and websites, <em>and I build the websites too.</em>",
+             "I’m a product designer. I do the research and the interface, and I build client sites in Framer and launch them myself. My background is in brand and campaign design.",
              CV_UX, ""),
         work,
         proof(NUMS_HOME),
         how(HOW_DIGITAL),
-        about("A brand designer’s eye, now pointed at products.", ""),
-        contact("Have a product or a brand to get right?", [("CV · Product", CV_UX), ("CV · Brand", CV_BRAND)], ""),
+        about("I came to product design through brand.", ""),
+        contact("Have a role or a project in mind? Email me.", [("CV · Product", CV_UX), ("CV · Brand", CV_BRAND)], ""),
         "  </main>",
     ])
-    return page("Diana Lafazan — Product Designer",
-                "Diana Lafazan is a product designer in Austin, TX who takes products from the first research question to a live site, backed by 9+ years of brand and campaign design.",
+    return page("Diana Lafazan · Product Designer",
+                "I’m Diana Lafazan, a product designer in Austin, TX. I research, design and build websites, and I have 9+ years of brand and campaign design behind me.",
                 body, "", "")
 
 
@@ -460,27 +468,27 @@ def build_role(kind):
     # Each role page stands on its own: one chapter, its own numbers, CV and contact line.
     pre = "../"
     if kind == "brand":
-        h = hero("Brands that hold together <em>on the shelf, on screen and on the street.</em>",
-                 "Identity, packaging, campaign and broadcast design in the U.S. and Latin America. I do my best work inside a brand, at volume: a pay-per-view campaign in every format, a weekly show with a new guest cast every episode, a 44&#8209;SKU coffee line.",
+        h = hero("I design brands, packaging and campaigns, <em>and I’ve done live fight nights too.</em>",
+                 "I’ve worked in the U.S. and Latin America, often on jobs with a lot of pieces that have to match, like a pay-per-view campaign in every format or a 44&#8209;SKU coffee line.",
                  CV_BRAND, pre)
         g = group("brand", "", "Brand &amp; campaign", BRAND_INTRO, BRAND, pre, lazy=False,
-                  path=path_row("Want the whole picture?", [("Brand CV ↓", CV_BRAND, False), ("More on Behance ↗", BEHANCE, True)]))
-        rest = [proof(NUMS_BRAND), how(HOW_BRAND), about("Inside brands, from the shelf to live TV.", pre),
-                contact("Hiring a designer who keeps the brand right at volume?", [("Download CV", CV_BRAND)], pre)]
+                  path=path_row("Want to see more?", [("Brand CV ↓", pre + CV_BRAND, False), ("More on Behance ↗", BEHANCE, True)]))
+        rest = [proof(NUMS_BRAND), how(HOW_BRAND), about("I’ve worked at agencies, a bank and a media company.", pre),
+                contact("Looking for a brand designer? Email me.", [("Download CV", CV_BRAND)], pre)]
         path, image = "brand/", "share-brand.jpg"
-        title, desc = "Diana Lafazan — Brand &amp; Graphic Designer", "Brand, packaging, campaign and broadcast design by Diana Lafazan: Showtime, ueno Bank, America Coffee, The Stephen A. Smith Show."
+        title, desc = "Diana Lafazan · Brand &amp; Graphic Designer", "Brand, packaging, campaign and broadcast work by Diana Lafazan for Showtime, ueno Bank, America Coffee and The Stephen A. Smith Show."
     else:
-        h = hero("I design products around what people came to do, <em>and ship them myself.</em>",
-                 "From the first question (who arrives, and why) to a site people actually use, without handing it off. Four live sites for one client group since 2024, on top of 9+ years of brand and campaign design.",
+        h = hero("I find out what people came to do, <em>then design and build the site for it.</em>",
+                 "Since 2024 I’ve designed, built and launched four sites for one client group, and I still maintain them. That’s on top of 9+ years of brand and campaign design.",
                  CV_UX, pre)
-        also = ('Also for the same group: <a class="out" href="https://carmotor.com.py" target="_blank" rel="noopener">Carmotor ↗</a> '
-                "heavy machinery and trucks, with quote and service-booking routes.")
+        also = ('For the same group I also designed and built <a class="out" href="https://carmotor.com.py" target="_blank" rel="noopener">Carmotor ↗</a>, '
+                "a site for heavy machinery and trucks where you can get a quote or book a service.")
         g = group("product", "", "Product &amp; web", PRODUCT_INTRO, PRODUCT, pre, lazy=False,
                   path=f'\n        <div class="path"><span>{also}</span><a href="{pre}{CV_UX}" download>Product CV ↓</a></div>')
-        rest = [proof(NUMS_DIGITAL), how(HOW_DIGITAL), about("A brand designer’s eye, now pointed at products.", pre),
-                contact("Hiring a product designer who ships?", [("Download CV", CV_UX)], pre)]
+        rest = [proof(NUMS_DIGITAL), how(HOW_DIGITAL), about("I came to product design through brand.", pre),
+                contact("Looking for a product designer? Email me.", [("Download CV", CV_UX)], pre)]
         path, image = "digital/", "share-product.jpg"
-        title, desc = "Diana Lafazan — Product Designer", "Product and web design by Diana Lafazan: the Zicron medical-records web app, and the Automotor and Empedril sites she designed and built."
+        title, desc = "Diana Lafazan · Product Designer", "Product and web work by Diana Lafazan, including a redesign of the Zicron medical-records web app and the Automotor and Empedril sites, which she designed and built."
     body = "\n".join([header("./"), "  <main>", h, '    <section id="work">', g, "    </section>", *rest, "  </main>"])
     return page(title, desc, body, pre, path, image)
 
@@ -492,76 +500,76 @@ def build_role(kind):
 SERVICES = {
     "en": dict(
         path="services/", other=("Español", "../servicios/"),
-        title="Websites for businesses — Diana Lafazan",
-        desc="Websites for small and growing businesses, designed and built by Diana Lafazan in Austin, TX, in English and Spanish.",
+        title="Websites for businesses · Diana Lafazan",
+        desc="I’m Diana Lafazan. I design and build websites for small and growing businesses, in English and Spanish, from Austin, TX.",
         nav=("Packages", "Work", "Contact"),
         status="Taking on website projects · Austin, TX &amp; remote",
-        h1="A website your customers can actually use, <em>designed and built by one person.</em>",
-        sub="Most small-business sites look fine and still lose the customer: no clear way to call, book or find you. I start with what your customers come to do, design around that, and build the site myself. No agency hand-off, one person answers for all of it. In English, Spanish, or both.",
+        h1="I design and build websites <em>for small businesses.</em>",
+        sub="A lot of sites look fine, but it’s hard to work out how to call, book or find the place. I start with what your customers come to do, and I design and build the site myself, so you only deal with me. It can be in English, Spanish or both.",
         btns=("See packages", "Email me"),
-        pk_head=("Packages", "Fixed price, agreed in writing before any work starts."),
+        pk_head=("Packages", "The price is fixed, and we agree on it in writing before I start."),
         packages=[
             dict(name="Page refresh", price="from $900", time="About 1 week",
-                 line="One page that matters, usually the home or booking page, redesigned and rebuilt.",
+                 line="I redesign and rebuild one page that matters, usually the home or booking page.",
                  items=["A short review of your current site", "One page redesigned, desktop and phone", "Built and live on your site",
                         "One round of changes"],
                  fit="For a site that works but doesn’t bring in calls."),
             dict(name="Launch site", price="from $1,800", time="2–3 weeks", featured=True,
-                 line="A complete 3–5 page site, written around what your customers need to find.",
-                 items=["Page plan built around your customers", "Design for desktop and phone", "Built in Framer and put live",
-                        "Contact, booking or quote form", "Basic Google setup so you can be found", "Two rounds of changes",
+                 line="A whole site, 3–5 pages, written around what your customers need to find.",
+                 items=["A page plan based on your customers", "Design for desktop and phone", "Built in Framer and put live",
+                        "Contact, booking or quote form", "Basic Google setup so people can find you", "Two rounds of changes",
                         "A short video on how to edit it yourself"],
                  fit="For a business with no site, or one you’re embarrassed to share."),
             dict(name="Brand + site", price="from $3,800", time="4–6 weeks",
-                 line="A logo and look that fit the business, then the site built on them.",
+                 line="A logo and a look that fit the business, and then a site that uses them.",
                  items=["Logo and simple brand system", "Colors, type and a one-page guide", "Social and print starter files",
                         "Everything in the Launch site"],
                  fit="For a new business, or one that has outgrown its look."),
         ],
-        care="<strong>Care plan, $150 a month.</strong> I keep the site updated, make small changes when you need them and fix anything that breaks. I still maintain the Automotor site I built in 2025.",
-        work_head=("Sites I’ve designed and built", "Live sites for real clients, designed, built and still maintained by me."),
-        how_steps=[("A short call", "Twenty minutes, free. You tell me about the business and your customers; I tell you honestly whether I’m the right fit."),
-                   ("A fixed quote", "One price and one date, in writing, before any work starts. Half to start, half at launch."),
-                   ("Designed, built, live", "You see the design before I build it. When it’s live, the site and the accounts are yours, not mine.")],
+        care="<strong>Care plan, $150 a month.</strong> I keep the site updated, make small changes when you need them and fix anything that breaks. I do this for the Automotor site, which I built in 2025.",
+        work_head=("Sites I’ve designed and built", "Both are live, for real clients, and I still maintain them."),
+        how_steps=[("A short call", "It’s free and takes twenty minutes. Tell me about the business and I’ll tell you honestly if I’m the right person for it."),
+                   ("A fixed quote", "You get a price and a date in writing before any work starts. You pay half to start and half at launch."),
+                   ("Design, then build", "I show you the design before I build it. Once the site is live, it belongs to you, and so do the accounts.")],
         hire_h2="Tell me about your business.",
-        meta="Send me your current site, or just what you do. I reply the same day, in English or Spanish. Austin, TX · 9+ years in design · built in Framer, editable by you.",
+        meta="Send me your current site, or just tell me what you do. I reply the same day, in English or Spanish. Austin, TX · 9+ years in design · built in Framer, so you can edit it yourself.",
         subject="Website%20project",
     ),
     "es": dict(
         path="servicios/", other=("English", "../services/"),
-        title="Sitios web para negocios — Diana Lafazan",
-        desc="Sitios web para negocios, diseñados y construidos por Diana Lafazan en Austin, TX, en español e inglés.",
+        title="Sitios web para negocios · Diana Lafazan",
+        desc="Soy Diana Lafazan. Diseño y armo sitios web para negocios, en español y en inglés, desde Austin, TX.",
         nav=("Paquetes", "Trabajos", "Contacto"),
         status="Tomando proyectos web · Austin, TX y remoto",
-        h1="Un sitio web que tus clientes realmente pueden usar, <em>diseñado y construido por una sola persona.</em>",
-        sub="Muchos sitios de negocios se ven bien y aun así pierden al cliente: no hay forma clara de llamar, reservar o encontrarte. Empiezo por lo que tus clientes vienen a hacer, diseño alrededor de eso y construyo el sitio yo misma, sin pasarlo de mano en mano. En español, en inglés o en los dos.",
+        h1="Diseño y armo sitios web <em>para negocios pequeños.</em>",
+        sub="Muchos sitios se ven bien, pero cuesta encontrar cómo llamar, reservar o llegar al lugar. Yo empiezo por lo que tus clientes vienen a hacer, y diseño y armo el sitio yo misma, así que siempre tratas conmigo. Puede estar en español, en inglés o en los dos.",
         btns=("Ver paquetes", "Escríbeme"),
-        pk_head=("Paquetes", "Precio fijo, acordado por escrito antes de empezar."),
+        pk_head=("Paquetes", "El precio es fijo y lo dejamos por escrito antes de empezar."),
         packages=[
             dict(name="Renovar una página", price="desde $900", time="Alrededor de 1 semana",
-                 line="La página que más importa, normalmente el inicio o la de reservas, rediseñada y reconstruida.",
-                 items=["Una revisión corta de tu sitio actual", "Una página rediseñada, en computadora y celular", "Construida y publicada en tu sitio",
+                 line="Rediseño y vuelvo a armar la página que más importa, casi siempre la de inicio o la de reservas.",
+                 items=["Una revisión corta de tu sitio actual", "Una página rediseñada para computadora y celular", "Armada y publicada en tu sitio",
                         "Una ronda de cambios"],
-                 fit="Para un sitio que funciona pero no trae llamadas."),
+                 fit="Para un sitio que funciona pero no te trae llamadas."),
             dict(name="Sitio completo", price="desde $1,800", time="2–3 semanas", featured=True,
-                 line="Un sitio de 3 a 5 páginas, escrito alrededor de lo que tus clientes necesitan encontrar.",
-                 items=["Plan de páginas pensado en tus clientes", "Diseño para computadora y celular", "Construido en Framer y publicado",
-                        "Formulario de contacto, reserva o cotización", "Configuración básica de Google para que te encuentren", "Dos rondas de cambios",
-                        "Un video corto para que lo edites tú"],
+                 line="Un sitio de 3 a 5 páginas, con textos que responden a lo que buscan tus clientes.",
+                 items=["Plan de páginas pensado en tus clientes", "Diseño para computadora y celular", "Armado en Framer y publicado",
+                        "Formulario de contacto, reservas o cotización", "Configuración básica de Google para que te encuentren", "Dos rondas de cambios",
+                        "Un video corto que te muestra cómo editarlo"],
                  fit="Para un negocio sin sitio, o con uno que no te animas a compartir."),
             dict(name="Marca + sitio", price="desde $3,800", time="4–6 semanas",
-                 line="Un logo y una imagen a la medida del negocio, y el sitio construido sobre ellos.",
-                 items=["Logo y sistema de marca simple", "Colores, tipografía y una guía de una página", "Archivos base para redes e impresión",
-                        "Todo lo del Sitio completo"],
-                 fit="Para un negocio nuevo, o uno que ya superó su imagen."),
+                 line="Un logo y una imagen que vayan con el negocio, y después un sitio que los use.",
+                 items=["Logo y sistema de marca sencillo", "Colores, tipografía y una guía de una página", "Archivos base para redes e impresión",
+                        "Todo lo que incluye el Sitio completo"],
+                 fit="Para un negocio nuevo, o uno al que su imagen ya le quedó chica."),
         ],
-        care="<strong>Plan de mantenimiento, $150 al mes.</strong> Mantengo el sitio al día, hago cambios pequeños cuando los necesites y arreglo lo que falle. Sigo manteniendo el sitio de Automotor que construí en 2025.",
-        work_head=("Sitios que diseñé y construí", "Sitios publicados para clientes reales, diseñados, construidos y mantenidos por mí."),
-        how_steps=[("Una llamada corta", "Veinte minutos, gratis. Me cuentas del negocio y de tus clientes; te digo con honestidad si soy la persona indicada."),
-                   ("Un precio fijo", "Un precio y una fecha, por escrito, antes de empezar. La mitad al inicio, la mitad al publicar."),
-                   ("Diseñado, construido, publicado", "Ves el diseño antes de que lo construya. Cuando está publicado, el sitio y las cuentas son tuyos, no míos.")],
+        care="<strong>Plan de mantenimiento, $150 al mes.</strong> Mantengo el sitio al día, hago cambios pequeños cuando los necesites y arreglo lo que falle. Es lo que hago con el sitio de Automotor, que armé en 2025.",
+        work_head=("Sitios que diseñé y armé", "Los dos están publicados, son de clientes reales y los sigo manteniendo yo."),
+        how_steps=[("Una llamada corta", "Es gratis y dura veinte minutos. Me cuentas del negocio y yo te digo con sinceridad si soy la persona indicada."),
+                   ("Un precio fijo", "Te paso un precio y una fecha por escrito antes de empezar. Pagas la mitad al inicio y la otra mitad al publicar."),
+                   ("Primero el diseño", "Te muestro el diseño antes de armar el sitio. Una vez publicado, el sitio es tuyo y las cuentas también.")],
         hire_h2="Cuéntame de tu negocio.",
-        meta="Mándame tu sitio actual, o simplemente a qué te dedicas. Respondo el mismo día, en español o en inglés. Austin, TX · más de 9 años en diseño · hecho en Framer, editable por ti.",
+        meta="Mándame tu sitio actual, o cuéntame a qué te dedicas. Respondo el mismo día, en español o en inglés. Austin, TX · más de 9 años en diseño · hecho en Framer, para que puedas editarlo tú.",
         subject="Proyecto%20de%20sitio%20web",
     ),
 }
@@ -615,7 +623,7 @@ def build_services(lang):
       </div>
     </section>
     <section id="work" class="services-work">
-{group("product", "", s["work_head"][0], s["work_head"][1], ["automotor", "empedril"], pre)}
+{group("product", "", s["work_head"][0], s["work_head"][1], ["automotor", "empedril"], pre, lang=lang)}
     </section>
 {how(s["how_steps"])}
     <section class="contact" id="contact">
@@ -658,6 +666,10 @@ def build_project(slug):
         if i == 1 and "onair" in p:
             imgs = "".join(f'<img src="{pre}{v(f"assets/img/projects/{slug}/{f}")}" alt="{alt}" loading="lazy">' for f, alt in p["onair"])
             figs.append(f'      <figure class="onair">{imgs}<figcaption>{p["onair_caption"]}</figcaption></figure>')
+        vid = p.get("video")
+        if vid and i == vid["after"]:
+            d = f"assets/img/projects/{slug}/"
+            figs.append(f'      <video src="{pre}{v(d + vid["src"])}" poster="{pre}{v(d + vid["poster"])}" width="1920" height="1080" aria-label="{vid["alt"]}" data-autoplay muted loop playsinline controls preload="none"></video>')
     slides = "\n".join(figs)
 
     body = f"""{header("../")}
@@ -686,7 +698,7 @@ def build_project(slug):
     </div>
   </main>
 {BACK_SCRIPT}"""
-    return page(f"{p['title']} — Diana Lafazan", p["card_line"], body, pre, f"work/{slug}.html", p["cover"])
+    return page(f"{p['title']} · Diana Lafazan", p["card_line"], body, pre, f"work/{slug}.html", p["cover"])
 
 
 def build_404():
@@ -694,8 +706,8 @@ def build_404():
   <main>
     <section class="hero" style="min-height: 56vh;">
       <span class="label">404</span>
-      <h1>This page doesn’t exist.</h1>
-      <p class="sub">The link may be old or mistyped. Here’s where to find the work:</p>
+      <h1>There’s no page here.</h1>
+      <p class="sub">The link might be old or have a typo in it. You can still get to my work from here.</p>
       <div class="actions">
         <a class="btn" href="/">Home</a>
         <a class="link" href="/digital/">Product &amp; web work</a>
@@ -703,13 +715,13 @@ def build_404():
       </div>
     </section>
   </main>"""
-    return page("Page not found — Diana Lafazan", "This page doesn’t exist. See Diana Lafazan’s work instead.", body, "/", "")
+    return page("Page not found · Diana Lafazan", "This page doesn’t exist, but you can get to Diana Lafazan’s work from here.", body, "/", "")
 
 
 REDIRECT = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Work — Diana Lafazan</title>
+<html lang="en"><head><meta charset="utf-8"><title>Work · Diana Lafazan</title>
 <meta http-equiv="refresh" content="0; url=../#work"><link rel="canonical" href="../#work"></head>
-<body><a href="../#work">Diana Lafazan — work</a></body></html>
+<body><a href="../#work">Diana Lafazan · work</a></body></html>
 """
 
 

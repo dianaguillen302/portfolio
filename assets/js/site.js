@@ -73,6 +73,16 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   Array.prototype.forEach.call(targets, function (el) { io.observe(el); });
 
+  // Silent project videos start the first time they are on screen; the controls stay, so anyone can pause.
+  var vio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      vio.unobserve(e.target);
+      var p = e.target.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }, { threshold: 0.4 });
+  Array.prototype.forEach.call(document.querySelectorAll('video[data-autoplay]'), function (el) { vio.observe(el); });
+
   // Numbers count up once, keeping their words and separators ("13,000", "4 sites shipped").
   function count(b) {
     if (!b) return;
