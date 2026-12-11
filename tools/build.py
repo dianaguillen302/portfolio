@@ -479,7 +479,7 @@ def build_role(kind):
         title, desc = "Diana Lafazan · Brand &amp; Graphic Designer", "Brand, packaging, campaign and broadcast work by Diana Lafazan for Showtime, ueno Bank, America Coffee and The Stephen A. Smith Show."
     else:
         h = hero("I find out what people came to do, <em>then design and build the site for it.</em>",
-                 "I’ve designed, built and launched four websites since 2024. I have 9+ years in design, and I come from brand and campaigns.",
+                 "I’m a product designer with a background in brand and campaigns. I research, design and build, so I can take a project from the first idea to launch.",
                  CV_UX, pre)
         also = ('For the same group I also designed and built <a class="out" href="https://carmotor.com.py" target="_blank" rel="noopener">Carmotor ↗</a>, '
                 "a site for heavy machinery and trucks where you can get a quote or book a service.")
