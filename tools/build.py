@@ -410,11 +410,11 @@ def contact(h2, cvs, pre):
 
 
 # ── Numbers rows: trust and results first, scope second ──
-NUMS_HOME = [("4 sites shipped", "Designed, built and maintained for one client group since 2024"),
+NUMS_HOME = [("4 sites shipped", "Since 2024. I designed and built all four myself"),
              ("13,000", "Visitors a month on Automotor. The quote page is the most visited after home"),
              ("9+ years", "Working in product, brand, campaign and broadcast design, since 2017"),
              ("2 continents", "I’ve designed for people in South America and the United States")]
-NUMS_DIGITAL = [("4 sites shipped", "Designed, built and maintained for one client group since 2024"),
+NUMS_DIGITAL = [("4 sites shipped", "Since 2024. I designed and built all four myself"),
                 ("13,000", "Visitors a month on Automotor. The quote page is the most visited after home"),
                 ("21 pages", "Automotor’s branches in four cities, all made from one template"),
                 ("9 brands", "Sharing one menu on the Automotor site")]
@@ -479,7 +479,7 @@ def build_role(kind):
         title, desc = "Diana Lafazan · Brand &amp; Graphic Designer", "Brand, packaging, campaign and broadcast work by Diana Lafazan for Showtime, ueno Bank, America Coffee and The Stephen A. Smith Show."
     else:
         h = hero("I find out what people came to do, <em>then design and build the site for it.</em>",
-                 "Since 2024 I’ve designed, built and launched four sites for one client group, and I still maintain them. That’s on top of 9+ years of brand and campaign design.",
+                 "I’ve designed, built and launched four websites since 2024. I have 9+ years in design, and I come from brand and campaigns.",
                  CV_UX, pre)
         also = ('For the same group I also designed and built <a class="out" href="https://carmotor.com.py" target="_blank" rel="noopener">Carmotor ↗</a>, '
                 "a site for heavy machinery and trucks where you can get a quote or book a service.")
