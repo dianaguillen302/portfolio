@@ -292,3 +292,16 @@ strong { color: var(--ink); }
   .results span { margin-top: 0; font-size: 14px; }
   .ba-cap { flex-direction: column; gap: 4px; }
 }
+/* Very narrow phones: tighten the header so the theme button stays on screen */
+@media (max-width: 380px) {
+  .top { gap: 10px; }
+  .top .right { gap: 10px; }
+  .top nav { gap: 11px; font-size: 13.5px; }
+  .mark { font-size: 16px; gap: 6px; }
+}
+@media (max-width: 340px) {
+  .top, .top .right { gap: 8px; }
+  .top nav { gap: 9px; font-size: 13px; }
+  .mark { font-size: 15px; gap: 5px; }
+  .theme { width: 32px; height: 32px; }
+}
