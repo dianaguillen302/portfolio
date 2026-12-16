@@ -34,7 +34,17 @@ PROJECTS = {
         eyebrow="Website · Framer build · live",
         h1="Automotor had nine vehicle brands on its site and no menu.",
         lede="The old site for Paraguay’s multi-brand vehicle group was a full-screen carousel, with no way to book a service or find a branch. I worked out who actually visits (buyers, owners and authorized workshops), took two questions about the structure back to the client, then designed the site in Figma and built it in Framer.",
-        decision="Buyers click “¡Quiero el mío!” (I want mine), owners “Soy cliente” (I’m a customer) and workshops “Talleres.” The two logins stay separate, so nobody has to say who they are first. I still maintain the site. It gets 13,000 visitors a month, and the quote page is the most visited after home.",
+        decision="Buyers click “¡Quiero el mío!” (I want mine), owners “Soy cliente” (I’m a customer) and workshops “Talleres.” The two logins stay separate, so nobody has to say who they are first. I still maintain the site.",
+        results=[("13,000", "visitors a month on the site I designed and built"),
+                 ("#2", "the quote page is the most visited page after home"),
+                 ("21", "branch pages in four cities, all from one template")],
+        compare=dict(before="before.webp", after="after.webp", ratio="758/474",
+                     before_tag="Before · 2022", after_tag="After · 2025",
+                     before_alt="Before, 2022: a full-screen brand carousel with no visible menu",
+                     after_alt="After, 2025: navigation by intent, with service booking and the phone number in the header",
+                     before_cap="Before: a full-screen brand carousel. No menu, no way to book a service or find a branch.",
+                     after_cap="After: a menu named by what people came to do, with booking and the phone in every header."),
+        hide_slides={3},
         facts=[("Client", "Automotor Paraguay (Grupo BOGA)"), ("Year", "2025"),
                ("Role", "Sole designer: research, IA, UI, Framer build"), ("Scope", "9 brands · 21 branch pages · 4 cities")],
         live=("automotor.com.py", "https://automotor.com.py"),
@@ -162,6 +172,9 @@ PROJECTS = {
         h1="The hearing date was in light gray, halfway down the page.",
         lede="Attorneys and nurse consultants use this web app to review medical records and check where each finding came from. In the coded version I started from, one case had 18 links in the side navigation, the footnotes had no page numbers, and the date that drives all the work was set at 2.54:1 contrast.",
         decision="The content barely changed. In my version the hearing is a countdown in the header and the 18 links are eight tabs. Click the page number on a finding and the source opens with the cited line marked.",
+        results=[("18 → 8", "links in the case side menu became eight tabs"),
+                 ("2.54:1", "contrast of the hearing date before. Now it’s a countdown in the header"),
+                 ("1 click", "from any finding to the cited line in its source")],
         facts=[("Type", "Redesign of an existing web app"), ("Year", "2026"),
                ("Role", "Product designer: audit, IA, UI, responsive"), ("Scope", "Claims list, case overview, timeline, source viewer")],
         live=None,
@@ -662,6 +675,8 @@ def build_project(slug):
 
     figs = []
     for i, alt in enumerate(p["slides"], 1):
+        if i in p.get("hide_slides", ()):
+            continue
         figs.append(f'      <img src="{pre}{v(f"assets/img/projects/{slug}/{i:02d}.webp")}" alt="{alt}" loading="{"eager" if i == 1 else "lazy"}">')
         if i == 1 and "onair" in p:
             imgs = "".join(f'<img src="{pre}{v(f"assets/img/projects/{slug}/{f}")}" alt="{alt}" loading="lazy">' for f, alt in p["onair"])
@@ -672,12 +687,32 @@ def build_project(slug):
             figs.append(f'      <video src="{pre}{v(d + vid["src"])}" poster="{pre}{v(d + vid["poster"])}" width="1920" height="1080" aria-label="{vid["alt"]}" data-autoplay muted loop playsinline controls preload="none"></video>')
     slides = "\n".join(figs)
 
+    results = ""
+    if p.get("results"):
+        cells = "".join(f'<div><b>{b}</b><span>{s}</span></div>' for b, s in p["results"])
+        results = f'\n      <div class="results">{cells}</div>'
+    compare = ""
+    c = p.get("compare")
+    if c:
+        d = f"{pre}assets/img/projects/{slug}/"
+        compare = f"""
+    <section class="ba" aria-label="Before and after">
+      <div class="ba-frame" style="aspect-ratio:{c["ratio"]}">
+        <img src="{pre}{v(f'assets/img/projects/{slug}/{c["after"]}')}" alt="{c["after_alt"]}" loading="lazy">
+        <img class="before" src="{pre}{v(f'assets/img/projects/{slug}/{c["before"]}')}" alt="{c["before_alt"]}" loading="lazy">
+        <span class="ba-tag l">{c["before_tag"]}</span><span class="ba-tag r">{c["after_tag"]}</span>
+        <div class="ba-line" aria-hidden="true"></div><div class="ba-knob" aria-hidden="true">↔</div>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+      </div>
+      <p class="ba-cap"><span>{c["before_cap"]}</span><span>{c["after_cap"]}</span></p>
+    </section>"""
+
     body = f"""{header("../")}
   <main>
     <section class="project-head">
       <a class="back" href="../#work" data-back>← Back</a>
       <span class="label">{p["eyebrow"]}</span>
-      <h1>{p["h1"]}</h1>
+      <h1>{p["h1"]}</h1>{results}
       <p class="lede">{p["lede"]}</p>
       <p class="decision">{p["decision"]}</p>
       <div class="facts">
@@ -686,7 +721,7 @@ def build_project(slug):
       <div class="actions">
         {btns}
       </div>
-    </section>
+    </section>{compare}
     <section class="slides" aria-label="Project images">
 {slides}
     </section>

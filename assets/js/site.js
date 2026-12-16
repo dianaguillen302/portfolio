@@ -101,3 +101,11 @@
     setTimeout(function () { b.textContent = m[1] + rest; }, dur + 300);  // always land on the real number
   }
 })();
+
+// Before/after slider on case pages: the range input sets how much of the "before" image shows.
+document.querySelectorAll('.ba-frame').forEach(function (f) {
+  var i = f.querySelector('input');
+  function set() { f.style.setProperty('--x', i.value + '%'); }
+  i.addEventListener('input', set);
+  set();
+});
