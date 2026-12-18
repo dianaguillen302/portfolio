@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://dianalafazan.com/assets/img/share-product.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/css/site.css?v=7ced3551">
-  <link rel="stylesheet" href="../assets/css/lab.css?v=d752b59d">
+  <link rel="stylesheet" href="../assets/css/lab.css?v=a85892ad">
   <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -39,36 +39,46 @@
     </section>
     <section class="lab-list" id="work">
         <article class="lab-item">
-          <div class="lab-copy">
-            <span class="num">01 · AI product design · 9 working patterns · 2026</span>
-            <h2>Designing AI that does the work</h2>
-            <p class="lab-line">Assistants are moving from answering questions to doing tasks: moving appointments, sending messages, giving refunds. These are nine patterns I use to keep people informed and in control. Each one is a working prototype.</p>
-            <p class="label">The nine patterns</p>
-            <ol class="lab-names"><li>Show the plan before acting</li><li>Keep people informed on long tasks</li><li>Let people stop and steer</li><li>Ask before risky actions</li><li>Make it easy to undo</li><li>Show how sure it is</li><li>Show where answers come from</li><li>Hand off to a person</li><li>Let people see what it remembers</li></ol>
-            <div class="actions"><a class="btn" href="agent-patterns/">Try them <span aria-hidden="true">→</span></a></div>
-          </div>
           <a class="lab-cover" href="agent-patterns/" tabindex="-1" aria-hidden="true">
             <img src="../assets/img/lab/agent-patterns.webp?v=7d3f3259" alt="" loading="lazy">
           </a>
+          <div class="lab-copy">
+            <span class="num">Sheet 01 · 2026</span>
+            <h2>Designing AI that does the work</h2>
+            <p class="lab-line">Nine patterns that keep people informed and in control when an assistant takes actions for them.</p>
+            <p class="label">Calls I made</p>
+            <ul class="lab-calls"><li>Show every change, and every person it affects, before anything runs.</li><li>Say how sure it is in words, “Sure” or “Check this”, never a percentage.</li></ul>
+            <div class="actions"><a class="btn" href="agent-patterns/">Try them <span aria-hidden="true">→</span></a></div>
+          </div>
         </article>
         <article class="lab-item">
-          <div class="lab-copy">
-            <span class="num">02 · AI product design · An assistant that works alone · 2026</span>
-            <h2>The morning after</h2>
-            <p class="lab-line">The shop’s assistant works while the shop is closed: it answers customers, books jobs and orders parts. This is the owner’s morning review. She sees what it did, decides what it held back and catches its mistakes, on her laptop or her phone.</p>
-            <p class="label">What’s in it</p>
-            <ol class="lab-names"><li>A summary that leads with what needs her</li><li>Three things it held back, each with why</li><li>A mistake it caught itself</li><li>A mistake only she can catch</li><li>The whole night, in order</li><li>The same review on her phone</li></ol>
-            <div class="actions"><a class="btn" href="overnight/">Try it <span aria-hidden="true">→</span></a></div>
-          </div>
           <a class="lab-cover" href="overnight/" tabindex="-1" aria-hidden="true">
             <img src="../assets/img/lab/overnight.webp?v=88c7d1df" alt="" loading="lazy">
           </a>
+          <div class="lab-copy">
+            <span class="num">Sheet 02 · 2026</span>
+            <h2>The morning after</h2>
+            <p class="lab-line">The owner’s morning review of what the assistant did while the shop was closed.</p>
+            <p class="label">Calls I made</p>
+            <ul class="lab-calls"><li>Lead with what needs her, not a log of the night.</li><li>Say why it held something back, in her own numbers: “Over your $100 refund limit.”</li></ul>
+            <div class="actions"><a class="btn" href="overnight/">Try it <span aria-hidden="true">→</span></a></div>
+          </div>
         </article>
     </section>
-    <section class="how" aria-label="How I work with AI">
-      <div><b>01</b><h3>I write the brief</h3><p>Who it’s for, what it has to do, and what “good” looks like, before any code.</p></div>
-      <div><b>02</b><h3>Claude builds, I direct</h3><p>Claude, an AI model, writes most of the code. I review every round and send it back with notes.</p></div>
-      <div><b>03</b><h3>I make the calls</h3><p>Flow, states, wording, what to cut. The decisions are listed next to each piece.</p></div>
+    <section class="roles" aria-labelledby="how-ai">
+      <div class="roles-head">
+        <h2 id="how-ai">How I work with AI</h2>
+        <p>Claude, an AI model, writes most of the code. The rest is mine, and nothing ships until I’ve reviewed it.</p>
+      </div>
+      <table class="roles-table">
+        <thead><tr><th scope="col">Part of the work</th><th scope="col">Me</th><th scope="col">Claude</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The brief: who it’s for and what “good” looks like</th><td class="me">Mine</td><td class="ai"><span aria-label="No">–</span></td></tr>
+          <tr><th scope="row">Flows, states and the words on screen</th><td class="me">Mine</td><td class="ai"><span aria-label="No">–</span></td></tr>
+          <tr><th scope="row">The code</th><td class="me">I review every round</td><td class="ai">Writes most of it</td></tr>
+          <tr><th scope="row">What to cut, and when it’s ready</th><td class="me">Mine</td><td class="ai"><span aria-label="No">–</span></td></tr>
+        </tbody>
+      </table>
     </section>
     <section class="contact" id="contact">
       <h2>Want to talk about product design and AI? Email me.</h2>

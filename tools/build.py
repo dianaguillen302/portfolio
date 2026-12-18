@@ -752,6 +752,9 @@ LAB = [
         note="A concept. The repair shop, customers and data are made up, the assistant’s behavior is scripted, and nothing is actually sent.",
         claude="Built the prototypes from my patterns and notes, then changed them round by round as I tested them. I chose the patterns, wrote the scenarios, decided how each one behaves, and reviewed every state before publishing.",
         list_label="The nine patterns",
+        short="Nine patterns that keep people informed and in control when an assistant takes actions for them.",
+        calls=["Show every change, and every person it affects, before anything runs.",
+               "Say how sure it is in words, “Sure” or “Check this”, never a percentage."],
         cta="Try them",
     ),
     dict(
@@ -765,6 +768,9 @@ LAB = [
         claude="Built the review and the phone view from my flows and notes, and changed them round by round as I tested them. I wrote the night, decided what it holds back and how mistakes surface, and reviewed every state.",
         list_label="What’s in it",
         items=["A summary that leads with what needs her", "Three things it held back, each with why", "A mistake it caught itself", "A mistake only she can catch", "The whole night, in order", "The same review on her phone"],
+        short="The owner’s morning review of what the assistant did while the shop was closed.",
+        calls=["Lead with what needs her, not a log of the night.",
+               "Say why it held something back, in her own numbers: “Over your $100 refund limit.”"],
         cta="Try it",
     ),
 ]
@@ -842,23 +848,50 @@ LAB_STEPS = [("I write the brief", "Who it’s for, what it has to do, and what 
              ("I make the calls", "Flow, states, wording, what to cut. The decisions are listed next to each piece.")]
 
 
+LAB_ROLES = [  # (part of the work, my share, Claude's share)
+    ("The brief: who it’s for and what “good” looks like", "Mine", ""),
+    ("Flows, states and the words on screen", "Mine", ""),
+    ("The code", "I review every round", "Writes most of it"),
+    ("What to cut, and when it’s ready", "Mine", ""),
+]
+
+
+def roles_table():
+    none = '<span aria-label="No">–</span>'
+    rows = "\n".join(
+        f'          <tr><th scope="row">{part}</th><td class="me">{me}</td><td class="ai">{ai or none}</td></tr>'
+        for part, me, ai in LAB_ROLES)
+    return f"""    <section class="roles" aria-labelledby="how-ai">
+      <div class="roles-head">
+        <h2 id="how-ai">How I work with AI</h2>
+        <p>Claude, an AI model, writes most of the code. The rest is mine, and nothing ships until I’ve reviewed it.</p>
+      </div>
+      <table class="roles-table">
+        <thead><tr><th scope="col">Part of the work</th><th scope="col">Me</th><th scope="col">Claude</th></tr></thead>
+        <tbody>
+{rows}
+        </tbody>
+      </table>
+    </section>"""
+
+
 def build_lab():
     pre = "../"
     items = []
     for x in LAB:
-        names = "".join(f"<li>{n}</li>" for n in x.get("items") or [p["name"] for p in PATTERNS])
+        calls = "".join(f"<li>{c}</li>" for c in x["calls"])
         items.append(f"""        <article class="lab-item">
-          <div class="lab-copy">
-            <span class="num">{x["num"]} · {x["tag"]}</span>
-            <h2>{x["title"]}</h2>
-            <p class="lab-line">{x["line"]}</p>
-            <p class="label">{x["list_label"]}</p>
-            <ol class="lab-names">{names}</ol>
-            <div class="actions"><a class="btn" href="{x["slug"]}/">{x["cta"]} <span aria-hidden="true">→</span></a></div>
-          </div>
           <a class="lab-cover" href="{x["slug"]}/" tabindex="-1" aria-hidden="true">
             <img src="{pre}{v(f'assets/img/lab/{x["slug"]}.webp')}" alt="" loading="lazy">
           </a>
+          <div class="lab-copy">
+            <span class="num">Sheet {x["num"]} · 2026</span>
+            <h2>{x["title"]}</h2>
+            <p class="lab-line">{x["short"]}</p>
+            <p class="label">Calls I made</p>
+            <ul class="lab-calls">{calls}</ul>
+            <div class="actions"><a class="btn" href="{x["slug"]}/">{x["cta"]} <span aria-hidden="true">→</span></a></div>
+          </div>
         </article>""")
     body = "\n".join([
         header("../"),
@@ -871,7 +904,7 @@ def build_lab():
         '    <section class="lab-list" id="work">',
         *items,
         "    </section>",
-        how(LAB_STEPS).replace('aria-label="How I work"', 'aria-label="How I work with AI"'),
+        roles_table(),
         contact("Want to talk about product design and AI? Email me.", [("CV · Product", CV_UX)], pre),
         "  </main>",
     ])
