@@ -323,7 +323,7 @@ def header(home):
     return f"""  <header class="top">
     <a class="mark" href="{home}">Diana Lafazan</a>
     <div class="right">
-      <nav aria-label="Main"><a href="{home}#work">Work</a><a class="hide-sm" href="/lab/">Lab</a><a href="{home}#about">About</a><a href="{home}#contact">Contact</a></nav>
+      <nav aria-label="Main"><a href="{home}#work">Work</a><a href="{home}#about">About</a><a href="{home}#contact">Contact</a><a class="hide-sm" href="/lab/">Lab</a></nav>
       <button class="theme" type="button" aria-label="Switch to dark mode">{THEME_ICONS}</button>
     </div>
   </header>"""
