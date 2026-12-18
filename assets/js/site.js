@@ -58,7 +58,7 @@
   setTimeout(function () { root.classList.add('ready'); }, 40);
 
   // Scroll reveal: blocks fade up as they enter; cards in a row follow each other.
-  var targets = document.querySelectorAll('.group-head, .work, .path, .proof > div, .how > div, .about > *, .contact > *, .project-head > *, .slides > *, .project-foot');
+  var targets = document.querySelectorAll('.group-head, .work, .path, .proof > div, .how > div, .about > *, .contact > *, .project-head > *, .slides > *, .project-foot, .lab-item, .pt');
   Array.prototype.forEach.call(targets, function (el) {
     el.classList.add('reveal');
     var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('reveal'); });

@@ -274,8 +274,9 @@ SITE = "https://dianalafazan.com/"
 STATUS = '<span class="status"><i aria-hidden="true"></i>Available for full-time roles · Austin, TX <small class="reloc">· Open to relocating to Colorado</small></span>'
 
 
-def page(title, description, body, pre, path, image="share-product.jpg", lang="en"):
-    """path: the page's address under SITE; image: the link-preview picture in assets/img."""
+def page(title, description, body, pre, path, image="share-product.jpg", lang="en", css=()):
+    """path: the page's address under SITE; image: the link-preview picture in assets/img; css: extra stylesheets."""
+    extra = "".join(f'\n  <link rel="stylesheet" href="{pre}{v(c)}">' for c in css)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -295,7 +296,7 @@ def page(title, description, body, pre, path, image="share-product.jpg", lang="e
   <meta property="og:url" content="{SITE}{path}">
   <meta property="og:image" content="{SITE}assets/img/{image}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{pre}{v('assets/css/site.css')}">
+  <link rel="stylesheet" href="{pre}{v('assets/css/site.css')}">{extra}
   <script>try {{ var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; }} catch (e) {{}}</script>
 </head>
 <body>
@@ -322,7 +323,7 @@ def header(home):
     return f"""  <header class="top">
     <a class="mark" href="{home}">Diana Lafazan</a>
     <div class="right">
-      <nav aria-label="Main"><a href="{home}#work">Work</a><a href="{home}#about">About</a><a href="{home}#contact">Contact</a></nav>
+      <nav aria-label="Main"><a href="{home}#work">Work</a><a class="hide-sm" href="/lab/">Lab</a><a href="{home}#about">About</a><a href="{home}#contact">Contact</a></nav>
       <button class="theme" type="button" aria-label="Switch to dark mode">{THEME_ICONS}</button>
     </div>
   </header>"""
@@ -454,7 +455,7 @@ def build_home():
     work = "\n".join([
         '    <section id="work">',
         group("product", "01", "Product &amp; web", PRODUCT_INTRO, PRODUCT_HOME, "",
-              path_row("Hiring for a product role?", [("All product work →", "digital/", False), ("Product CV ↓", CV_UX, False)]), lazy=False),
+              path_row("Hiring for a product role?", [("All product work →", "digital/", False), ("AI Lab →", "lab/", False), ("Product CV ↓", CV_UX, False)]), lazy=False),
         group("brand", "02", "Brand &amp; campaign", BRAND_INTRO, BRAND, "",
               path_row("Hiring for a brand role?", [("All brand work →", "brand/", False), ("Brand CV ↓", CV_BRAND, False)])),
         "    </section>",
@@ -497,7 +498,7 @@ def build_role(kind):
         also = ('For the same group I also designed and built <a class="out" href="https://carmotor.com.py" target="_blank" rel="noopener">Carmotor ↗</a>, '
                 "a site for heavy machinery and trucks where you can get a quote or book a service.")
         g = group("product", "", "Product &amp; web", PRODUCT_INTRO, PRODUCT, pre, lazy=False,
-                  path=f'\n        <div class="path"><span>{also}</span><a href="{pre}{CV_UX}" download>Product CV ↓</a></div>')
+                  path=f'\n        <div class="path"><span>{also}</span><a href="{pre}lab/">AI Lab →</a><a href="{pre}{CV_UX}" download>Product CV ↓</a></div>')
         rest = [proof(NUMS_DIGITAL), how(HOW_DIGITAL), about("I came to product design through brand.", pre),
                 contact("Looking for a product designer? Email me.", [("Download CV", CV_UX)], pre)]
         path, image = "digital/", "share-product.jpg"
@@ -736,6 +737,257 @@ def build_project(slug):
     return page(f"{p['title']} · Diana Lafazan", p["card_line"], body, pre, f"work/{slug}.html", p["cover"])
 
 
+# ── Lab (/lab): work Diana directs and builds with AI ───────────────────────
+# 2026-12-14: Diana chose to start with the agent pattern library. The scenario,
+# customers and data are made up and the assistant is scripted; the page says so.
+# Draft copy: Diana to confirm the brief, the calls and the "watch out" notes.
+LAB = [
+    dict(
+        slug="agent-patterns",
+        num="01",
+        title="Designing AI that does the work",
+        tag="AI product design · 9 working patterns · 2026",
+        line="Assistants are moving from answering questions to doing tasks: moving appointments, sending messages, giving refunds. These are nine patterns I use to keep people informed and in control. Each one is a working prototype.",
+        brief="Show how I’d design an AI assistant that takes actions for a small business, so the owner always knows what it’s doing, can stop or undo it, and can trust it with more over time.",
+        note="A concept. The repair shop, customers and data are made up, the assistant’s behavior is scripted, and nothing is actually sent.",
+        claude="Built the prototypes from my patterns and notes, then changed them round by round as I tested them. I chose the patterns, wrote the scenarios, decided how each one behaves, and reviewed every state before publishing.",
+        list_label="The nine patterns",
+        cta="Try them",
+    ),
+    dict(
+        slug="overnight",
+        num="02",
+        title="The morning after",
+        tag="AI product design · An assistant that works alone · 2026",
+        line="The shop’s assistant works while the shop is closed: it answers customers, books jobs and orders parts. This is the owner’s morning review. She sees what it did, decides what it held back and catches its mistakes, on her laptop or her phone.",
+        brief="Design how a small-business owner checks an AI assistant’s night in a few minutes. She should know what it did, decide what it wasn’t allowed to, and find its mistakes, without reading a log.",
+        note="A concept, the same made-up repair shop as Lab 01. The night is scripted and nothing is actually sent.",
+        claude="Built the review and the phone view from my flows and notes, and changed them round by round as I tested them. I wrote the night, decided what it holds back and how mistakes surface, and reviewed every state.",
+        list_label="What’s in it",
+        items=["A summary that leads with what needs her", "Three things it held back, each with why", "A mistake it caught itself", "A mistake only she can catch", "The whole night, in order", "The same review on her phone"],
+        cta="Try it",
+    ),
+]
+OVERNIGHT_CALLS = [
+    ("Lead with what needs her", ["The first thing she reads is how many things need her and how long they take, not a log of the night.",
+                                 "Everything else is counted, not listed: 12 messages, 5 bookings, 1 order. The details are one look away."]),
+    ("Say why it held back", ["Each held item names the limit it hit, in her own numbers: “Over your $100 refund limit.”",
+                              "Every card has a safe choice next to the main one: don’t refund, ask the customer first, I’ll call him myself."]),
+    ("Own its doubts", ["When it notices its own mistake, it says so in a separate list, “I might have gotten this wrong”, with a fix ready.",
+                        "That list is kept apart from things that need approval, so a doubt never looks like a routine yes-or-no."]),
+    ("Make mistakes easy to catch", ["The night reads in order, so related facts sit together. The parts order at 8:05 shows that what it told Kai at 8:52 is wrong.",
+                                    "Every message it sent has “Wrong?”. A text can’t be unsent, so it drafts a correction and offers a rule so it doesn’t happen again."]),
+    ("Phone first, laptop for the rest", ["The notification says the one number that matters: how many things need her.",
+                                         "The phone shows only those. The full night waits for the laptop, and both stay in step."]),
+]
+OVERNIGHT_WATCH = "If the morning review takes longer than doing the work herself, the assistant isn’t helping. Held items should be rare, and her limits should grow as she trusts it more."
+
+PATTERNS = [
+    dict(id="plan", name="Show the plan before acting",
+         problem="When an assistant does several things at once, people need to see what it’s about to do while they can still change it.",
+         calls=["The plan lists every change and every person it affects before anything runs.",
+                "Each step can be turned off. The one thing it can’t decide on is marked, and it asks.",
+                "The button says exactly what will happen, with numbers: “Move 6, text 6 customers and block Friday”."],
+         watch="Don’t ask for approval on small actions that are easy to undo. If every step needs a click, people stop reading and just click."),
+    dict(id="progress", name="Keep people informed on long tasks",
+         problem="A task that takes minutes needs to show what’s done, what’s left and what went wrong, without making people sit and watch.",
+         calls=["Progress counts real items (“31 of 48 sent”), not a bar that only guesses.",
+                "Problems show up as they happen, each with a fix, instead of in a report at the end.",
+                "People can leave. The task keeps going in a small tray and says when it’s done."],
+         watch="For anything that takes a few seconds, a simple spinner is better. A step-by-step view makes quick tasks feel slow."),
+    dict(id="steer", name="Let people stop and steer",
+         problem="If the assistant heads in the wrong direction, people should be able to correct it halfway, not wait and redo everything.",
+         calls=["Pause is always visible while it works, and it stops after the item in progress, so nothing is left half done.",
+                "A correction applies to everything still to come, and it offers to redo the ones already finished.",
+                "Items done after the correction are marked, so it’s clear which ones followed it."],
+         watch="Pausing should never lose work. If a step can’t be stopped safely, say so before it starts."),
+    dict(id="permission", name="Ask before risky actions",
+         problem="Looking something up is low risk. Sending money isn’t. The assistant should ask in proportion to what’s at stake.",
+         calls=["Actions are sorted into three levels: it just does it, it drafts for review, or it asks first.",
+                "The question names the exact amount and person, never “Allow this action?”.",
+                "“Don’t ask again” always has a limit, and every rule it creates is listed where it can be changed or removed."],
+         watch="Too many questions teach people to say yes without reading. Save them for things that cost money or can’t be undone."),
+    dict(id="undo", name="Make it easy to undo",
+         problem="People trust an assistant more when they can see what it did and take it back.",
+         calls=["Every action goes in a plain list, newest first, written the way a person would say it.",
+                "Undo sits next to each action. Things that can’t be undone, like a text already sent, say so and offer the next best thing.",
+                "Undoing one action warns about the others that depend on it."],
+         watch="An undo that disappears after a few seconds isn’t enough for an assistant that works while you’re away."),
+    dict(id="confidence", name="Show how sure it is",
+         problem="When the assistant is guessing, people need to know which results to check, without checking everything.",
+         calls=["Confidence is in words, “Sure” or “Check this”, with the reason. A number like 72% means little to most people.",
+                "The ones to check come first, so the review takes a minute.",
+                "The sure ones can be accepted all at once, and any of them can still be opened and changed."],
+         watch="If almost everything says “Check this”, the label stops meaning anything. It should only flag real doubt."),
+    dict(id="sources", name="Show where answers come from",
+         problem="An answer about a customer or an invoice is only useful if people can check it quickly.",
+         calls=["Each fact links to the record it came from, and the record opens right next to the answer.",
+                "When the records don’t have the answer, it says so and offers to add it, instead of guessing."],
+         watch="A list of sources at the end that nobody opens is decoration. Put each source right next to its claim."),
+    dict(id="handoff", name="Hand off to a person",
+         problem="Some conversations need a person. The handoff should feel like help, not a dead end.",
+         calls=["It hands off when the customer asks, when it can’t help, or when the topic needs a person, like a warranty problem.",
+                "The customer sees who is taking over and when to expect a reply.",
+                "The staff member gets a short summary, so the customer doesn’t have to repeat anything."],
+         watch="Never hide the way to reach a person to keep people talking to the assistant. People notice, and they don’t come back."),
+    dict(id="memory", name="Let people see what it remembers",
+         problem="An assistant that remembers is useful, until it remembers something wrong or something private.",
+         calls=["Everything it remembers is in one list, in plain words, with where it learned each thing.",
+                "Each memory can be changed or deleted, and memory can be paused.",
+                "Personal details mentioned in passing aren’t saved unless someone asks."],
+         watch="Don’t surprise people with what it knows. If it’s about to use a memory in a way they didn’t expect, it should say where it came from."),
+]
+LAB_STEPS = [("I write the brief", "Who it’s for, what it has to do, and what “good” looks like, before any code."),
+             ("Claude builds, I direct", "Claude, an AI model, writes most of the code. I review every round and send it back with notes."),
+             ("I make the calls", "Flow, states, wording, what to cut. The decisions are listed next to each piece.")]
+
+
+def build_lab():
+    pre = "../"
+    items = []
+    for x in LAB:
+        names = "".join(f"<li>{n}</li>" for n in x.get("items") or [p["name"] for p in PATTERNS])
+        items.append(f"""        <article class="lab-item">
+          <div class="lab-copy">
+            <span class="num">{x["num"]} · {x["tag"]}</span>
+            <h2>{x["title"]}</h2>
+            <p class="lab-line">{x["line"]}</p>
+            <p class="label">{x["list_label"]}</p>
+            <ol class="lab-names">{names}</ol>
+            <div class="actions"><a class="btn" href="{x["slug"]}/">{x["cta"]} <span aria-hidden="true">→</span></a></div>
+          </div>
+          <a class="lab-cover" href="{x["slug"]}/" tabindex="-1" aria-hidden="true">
+            <img src="{pre}{v(f'assets/img/lab/{x["slug"]}.webp')}" alt="" loading="lazy">
+          </a>
+        </article>""")
+    body = "\n".join([
+        header("../"),
+        "  <main>",
+        """    <section class="hero">
+      <span class="label">Lab</span>
+      <h1>Product work I design and build <em>with AI. You can try it.</em></h1>
+      <p class="sub">Working prototypes. I write the brief and make the design calls. Claude, an AI model, writes most of the code, and I review everything that ships. The decisions that were mine are listed with each piece.</p>
+    </section>""",
+        '    <section class="lab-list" id="work">',
+        *items,
+        "    </section>",
+        how(LAB_STEPS).replace('aria-label="How I work"', 'aria-label="How I work with AI"'),
+        contact("Want to talk about product design and AI? Email me.", [("CV · Product", CV_UX)], pre),
+        "  </main>",
+    ])
+    return page("Lab · Diana Lafazan", "Working product prototypes Diana Lafazan directs and builds with AI. Each one lists the design calls she made.",
+                body, pre, "lab/", "share-product.jpg", css=["assets/css/lab.css"])
+
+
+def build_lab_patterns():
+    pre = "../../"
+    x = LAB[0]
+    index = "".join(f'<li><a href="#{p["id"]}"><b>{i:02d}</b>{p["name"]}</a></li>' for i, p in enumerate(PATTERNS, 1))
+    sections = []
+    for i, p in enumerate(PATTERNS, 1):
+        calls = "".join(f"<li>{c}</li>" for c in p["calls"])
+        sections.append(f"""    <section class="pt" id="{p["id"]}" aria-labelledby="pt-{p["id"]}">
+      <div class="pt-head">
+        <span class="num">{i:02d}</span>
+        <h2 id="pt-{p["id"]}">{p["name"]}</h2>
+        <p>{p["problem"]}</p>
+      </div>
+      <div class="pt-body">
+        <figure class="stage">
+          <figcaption class="stage-cap"><b>Prototype</b> Shop Assistant, a made-up product</figcaption>
+          <div class="app" data-pattern="{p["id"]}"><noscript><p class="app-nojs">This prototype needs JavaScript to run.</p></noscript></div>
+        </figure>
+        <aside class="pt-notes">
+          <p class="label">Calls I made</p>
+          <ul>{calls}</ul>
+          <p class="label">Watch out</p>
+          <p>{p["watch"]}</p>
+        </aside>
+      </div>
+    </section>""")
+    body = f"""{header("../../")}
+  <main>
+    <section class="project-head">
+      <a class="back" href="../">← Lab</a>
+      <span class="label">Lab {x["num"]} · {x["tag"]}</span>
+      <h1>{x["title"]}</h1>
+      <p class="lede">{x["line"]}</p>
+      <p class="decision">{x["note"]}</p>
+      <div class="pt-brief">
+        <div><p class="label">My brief</p><p>{x["brief"]}</p></div>
+        <div><p class="label">What Claude did</p><p>{x["claude"]}</p></div>
+      </div>
+      <nav class="pt-index" aria-label="The nine patterns"><ol>{index}</ol></nav>
+    </section>
+{chr(10).join(sections)}
+    <div class="project-foot">
+      <a class="back" href="../">← Lab</a>
+      <a class="link" href="../{LAB[1]["slug"]}/">Next: {LAB[1]["title"]} →</a>
+    </div>
+  </main>
+<script src="{pre}{v('assets/js/lab-agent-patterns.js')}" defer></script>"""
+    return page(f"{x['title']} · Lab · Diana Lafazan", "Nine working prototypes of how Diana Lafazan designs AI assistants that take actions: plans, progress, pausing, permissions, undo, confidence, sources, handoff and memory.",
+                body, pre, f"lab/{x['slug']}/", "share-product.jpg", css=["assets/css/lab.css"])
+
+
+def build_lab_overnight():
+    pre = "../../"
+    x = LAB[1]
+    calls = "".join(f"""        <div><p class="label">{h}</p><ul>{"".join(f"<li>{c}</li>" for c in cs)}</ul></div>
+""" for h, cs in OVERNIGHT_CALLS)
+    body = f"""{header("../../")}
+  <main>
+    <section class="project-head">
+      <a class="back" href="../">← Lab</a>
+      <span class="label">Lab {x["num"]} · {x["tag"]}</span>
+      <h1>{x["title"]}</h1>
+      <p class="lede">{x["line"]}</p>
+      <p class="decision">{x["note"]}</p>
+      <div class="pt-brief">
+        <div><p class="label">My brief</p><p>{x["brief"]}</p></div>
+        <div><p class="label">What Claude did</p><p>{x["claude"]}</p></div>
+      </div>
+    </section>
+    <section class="pt" id="review" aria-labelledby="ov-review">
+      <div class="pt-head">
+        <span class="num">On her laptop</span>
+        <h2 id="ov-review">7:02 AM. What happened overnight?</h2>
+        <p>Answer the three things it held back, then read through the night. One thing it told a customer is wrong. Can you spot it?</p>
+      </div>
+      <figure class="stage">
+        <figcaption class="stage-cap"><b>Prototype</b> Shop Assistant, a made-up product</figcaption>
+        <div class="app ov-desk" data-ov="desk"><noscript><p class="app-nojs">This prototype needs JavaScript to run.</p></noscript></div>
+      </figure>
+    </section>
+    <section class="pt" id="phone" aria-labelledby="ov-phone">
+      <div class="ov-phone-row">
+        <figure class="stage ov-phone-stage">
+          <figcaption class="stage-cap"><b>Prototype</b> Same night, on her phone</figcaption>
+          <div class="ov-device"><div class="app ov-phone" data-ov="phone"></div></div>
+        </figure>
+        <div class="pt-head ov-phone-copy">
+          <span class="num">On her phone</span>
+          <h2 id="ov-phone">She sees it before she gets to the shop</h2>
+          <p>The notification gives her the one number that matters. The phone shows only what needs her, and the laptop keeps the full night. They share the same data: handle something on the phone and the review above shows it.</p>
+        </div>
+      </div>
+    </section>
+    <section class="pt" id="calls" aria-labelledby="ov-calls">
+      <div class="pt-head"><h2 id="ov-calls">Calls I made</h2></div>
+      <div class="ov-calls">
+{calls}      </div>
+      <div class="ov-watch"><p class="label">Watch out</p><p>{OVERNIGHT_WATCH}</p></div>
+    </section>
+    <div class="project-foot">
+      <a class="back" href="../{LAB[0]["slug"]}/">← {LAB[0]["title"]}</a>
+      <a class="link" href="../../digital/">See my product work →</a>
+    </div>
+  </main>
+<script src="{pre}{v('assets/js/lab-overnight.js')}" defer></script>"""
+    return page(f"{x['title']} · Lab · Diana Lafazan", "A working prototype by Diana Lafazan: how a small-business owner reviews what an AI assistant did overnight, decides what it held back and catches its mistakes.",
+                body, pre, f"lab/{x['slug']}/", "share-product.jpg", css=["assets/css/lab.css"])
+
+
 def build_404():
     body = f"""{header("/")}
   <main>
@@ -769,7 +1021,12 @@ def main():
         "404.html": build_404(),
         "services/index.html": build_services("en"),
         "servicios/index.html": build_services("es"),
+        "lab/agent-patterns/index.html": build_lab_patterns(),
+        "lab/overnight/index.html": build_lab_overnight(),
     }
+    # The Lab index shows a screenshot of each experiment; build it once the screenshots exist.
+    if all((ROOT / f"assets/img/lab/{x['slug']}.webp").exists() for x in LAB):
+        out["lab/index.html"] = build_lab()
     for slug in PROJECTS:
         out[f"work/{slug}.html"] = build_project(slug)
     for path, html in out.items():
