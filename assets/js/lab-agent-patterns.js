@@ -11,6 +11,8 @@
   var you = function (t) { return '<p class="app-you">' + t + '</p>'; };
   var bot = function (t, cls) { return '<div class="app-bot' + (cls ? ' ' + cls : '') + '">' + t + '</div>'; };
   var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Car photos (Unsplash) for the appointment rows, next to this script's folder.
+  var IMG = ((document.currentScript && document.currentScript.src) || '').replace(/js\/lab-agent-patterns\.js.*$/, 'img/lab/');
   var WARN = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4.2M8 10.8v.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
   // Every prototype sits in the same app frame, so they read as one product.
@@ -56,6 +58,7 @@
             return '<button type="button" class="app-chip' + (s.choice === c ? ' on' : '') + '" data-choice="' + c + '" aria-pressed="' + (s.choice === c) + '">' + (c === 'ask' ? 'Let Dana pick' : 'Mon ' + c) + '</button>';
           }).join('') + '</div>' : '';
         return '<li class="pl-appt' + (s.on[i] ? '' : ' off') + (a.conflict ? ' conflict' : '') + '"><label><input type="checkbox" data-appt="' + i + '"' + (s.on[i] ? ' checked' : '') + '>' +
+          '<img class="pl-car" src="' + IMG + 'car-' + (i + 1) + '.jpg" alt="" width="200" height="150">' +
           '<span class="pl-when">Fri ' + a.t + ' → ' + to + '</span><span class="pl-what">' + a.svc + ' · ' + a.who + '</span></label>' + pick + '</li>';
       }).join('');
       var sample = s.msg.replace('{name}', 'Lena').replace('{service}', 'oil change').replace('{time}', '8:00');

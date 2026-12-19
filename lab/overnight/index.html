@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://dianalafazan.com/assets/img/share-product.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../../assets/css/site.css?v=7ced3551">
-  <link rel="stylesheet" href="../../assets/css/lab.css?v=225039e9">
+  <link rel="stylesheet" href="../../assets/css/lab.css?v=a5277ca2">
   <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -34,49 +34,38 @@
   <main>
     <section class="project-head">
       <a class="back" href="../">← Lab</a>
-      <span class="label">Lab 02 · AI product design · An assistant that works alone · 2026</span>
+      <span class="label">Lab 02 · AI product design · An assistant on the night shift · 2026</span>
       <h1>The morning after</h1>
-      <p class="lede">The shop’s assistant works while the shop is closed: it answers customers, books jobs and orders parts. This is the owner’s morning review. She sees what it did, decides what it held back and catches its mistakes, on her laptop or her phone.</p>
-      <p class="decision">A concept, the same made-up repair shop as Lab 01. The night is scripted and nothing is actually sent.</p>
+      <p class="lede">Night Desk covers a small hotel’s front desk while it’s closed: it lets in late arrivals, answers guests and takes bookings. This is the owner’s morning. Before breakfast she decides the few things it wasn’t allowed to, and catches the mistake it couldn’t know it made.</p>
+      <p class="decision">A concept. The hotel, guests and data are made up, the night is scripted, and nothing is actually sent. Photos from Unsplash.</p>
       <div class="pt-brief">
-        <div><p class="label">My brief</p><p>Design how a small-business owner checks an AI assistant’s night in a few minutes. She should know what it did, decide what it wasn’t allowed to, and find its mistakes, without reading a log.</p></div>
-        <div><p class="label">What Claude did</p><p>Built the review and the phone view from my flows and notes, and changed them round by round as I tested them. I wrote the night, decided what it holds back and how mistakes surface, and reviewed every state.</p></div>
+        <div><p class="label">My brief</p><p>Design how a small hotel owner checks an AI assistant’s night in a few minutes, before breakfast. She should know what it did, decide what it wasn’t allowed to, and find its mistakes, without reading a log.</p></div>
+        <div><p class="label">What Claude did</p><p>Built the prototype from my flows and notes, and changed it round by round as I tested it. I wrote the night, decided what it holds back and how mistakes surface, and reviewed every state.</p></div>
       </div>
     </section>
     <section class="pt" id="review" aria-labelledby="ov-review">
       <div class="pt-head">
-        <span class="num">On her laptop</span>
-        <h2 id="ov-review">7:02 AM. What happened overnight?</h2>
-        <p>Answer the three things it held back, then read through the night. One thing it told a customer is wrong. Can you spot it?</p>
+        <span class="num">7:02 AM</span>
+        <h2 id="ov-review">What happened overnight?</h2>
+        <p>Decide the four cards it held back, then read the night. One thing it told a guest is wrong, and only the owner could know it: the rooftop bar is closed all week for a private event. Can you spot it?</p>
       </div>
-      <figure class="stage">
-        <figcaption class="stage-cap"><b>Prototype</b> Shop Assistant, a made-up product</figcaption>
-        <div class="app ov-desk" data-ov="desk"><noscript><p class="app-nojs">This prototype needs JavaScript to run.</p></noscript></div>
+      <figure class="nd-scene">
+        <img class="nd-bg" src="../../assets/img/lab/hotel-room.jpg" alt="" width="1800" height="1200">
+        <figcaption class="nd-cap"><b>Prototype</b> Night Desk for The Juniper, a made-up 12-room hotel</figcaption>
+        <div class="nd" data-nd data-img="../../assets/img/lab/"><noscript><p class="app-nojs">This prototype needs JavaScript to run.</p></noscript></div>
       </figure>
-    </section>
-    <section class="pt" id="phone" aria-labelledby="ov-phone">
-      <div class="ov-phone-row">
-        <figure class="stage ov-phone-stage">
-          <figcaption class="stage-cap"><b>Prototype</b> Same night, on her phone</figcaption>
-          <div class="ov-device"><div class="app ov-phone" data-ov="phone"></div></div>
-        </figure>
-        <div class="pt-head ov-phone-copy">
-          <span class="num">On her phone</span>
-          <h2 id="ov-phone">She sees it before she gets to the shop</h2>
-          <p>The notification gives her the one number that matters. The phone shows only what needs her, and the laptop keeps the full night. They share the same data: handle something on the phone and the review above shows it.</p>
-        </div>
-      </div>
     </section>
     <section class="pt" id="calls" aria-labelledby="ov-calls">
       <div class="pt-head ov-calls-head"><h2 id="ov-calls">Calls I made</h2><p class="pin-hint">The numbers match the pins in the prototypes above. Some show up as you use them.</p></div>
       <div class="ov-calls">
-        <div><p class="label">Lead with what needs her</p><ol start="1"><li><span class="pin" aria-hidden="true">1</span><span>The first thing she reads is how many things need her and how long they take, not a log of the night.</span></li><li><span class="pin" aria-hidden="true">2</span><span>Everything else is counted, not listed: 12 messages, 5 bookings, 1 order. The details are one look away.</span></li></ol></div>
-        <div><p class="label">Say why it held back</p><ol start="3"><li><span class="pin" aria-hidden="true">3</span><span>Each held item names the limit it hit, in her own numbers: “Over your $100 refund limit.”</span></li><li><span class="pin" aria-hidden="true">4</span><span>Every card has a safe choice next to the main one: don’t refund, ask the customer first, I’ll call him myself.</span></li></ol></div>
-        <div><p class="label">Own its doubts</p><ol start="5"><li><span class="pin" aria-hidden="true">5</span><span>When it notices its own mistake, it says so in a separate list, “I might have gotten this wrong”, with a fix ready.</span></li><li><span class="pin" aria-hidden="true">6</span><span>That list is kept apart from things that need approval, so a doubt never looks like a routine yes-or-no.</span></li></ol></div>
-        <div><p class="label">Make mistakes easy to catch</p><ol start="7"><li><span class="pin" aria-hidden="true">7</span><span>The night reads in order, so related facts sit together. The parts order at 8:05 shows that what it told Kai at 8:52 is wrong.</span></li><li><span class="pin" aria-hidden="true">8</span><span>Every message it sent has “Wrong?”. A text can’t be unsent, so it drafts a correction and offers a rule so it doesn’t happen again.</span></li></ol></div>
-        <div><p class="label">Phone first, laptop for the rest</p><ol start="9"><li><span class="pin" aria-hidden="true">9</span><span>The notification says the one number that matters: how many things need her.</span></li><li><span class="pin" aria-hidden="true">10</span><span>The phone shows only those. The full night waits for the laptop, and both stay in step.</span></li></ol></div>
+        <div><p class="label">Lead with what needs her</p><ol start="1"><li><span class="pin" aria-hidden="true">1</span><span>The first thing she sees is how many things need her before breakfast, not a log of the night.</span></li><li><span class="pin" aria-hidden="true">2</span><span>Everything else is counted, not listed: 14 messages, 4 bookings, 2 late check-ins. The details are one look away.</span></li></ol></div>
+        <div><p class="label">One decision at a time</p><ol start="3"><li><span class="pin" aria-hidden="true">3</span><span>The phone deals what it held back as cards, one at a time, so she can clear them with one thumb.</span></li><li><span class="pin" aria-hidden="true">4</span><span>Every card has a safe choice next to the main one: offer a credit, move him tomorrow, I’ll reply myself.</span></li></ol></div>
+        <div><p class="label">Say why it held back</p><ol start="5"><li><span class="pin" aria-hidden="true">5</span><span>Each card names the limit it hit, in her own numbers: “Over your $100 refund limit.”</span></li><li><span class="pin" aria-hidden="true">6</span><span>Prices for groups stay hers to set, even when the assistant could make a good guess.</span></li></ol></div>
+        <div><p class="label">Own its doubts</p><ol start="7"><li><span class="pin" aria-hidden="true">7</span><span>When it isn’t sure it got something right, the card says so, “I might have gotten this wrong”, with a fix ready.</span></li></ol></div>
+        <div><p class="label">Make mistakes easy to catch</p><ol start="8"><li><span class="pin" aria-hidden="true">8</span><span>Every message it sent sits in the night’s timeline with “Wrong?”. It can’t know the rooftop is closed this week. She can.</span></li><li><span class="pin" aria-hidden="true">9</span><span>A text can’t be unsent, so it drafts a correction and offers to remember the rule.</span></li></ol></div>
+        <div><p class="label">The hotel at a glance</p><ol start="10"><li><span class="pin" aria-hidden="true">10</span><span>The room board marks the rooms that need her in yellow, and clears each one as she decides.</span></li></ol></div>
       </div>
-      <div class="ov-watch"><p class="label">Watch out</p><p>If the morning review takes longer than doing the work herself, the assistant isn’t helping. Held items should be rare, and her limits should grow as she trusts it more.</p></div>
+      <div class="ov-watch"><p class="label">Watch out</p><p>If the morning takes longer than doing the night shift herself, the assistant isn’t helping. Held cards should be rare, and her limits should grow as she trusts it more.</p></div>
     </section>
     <div class="project-foot">
       <a class="back" href="../agent-patterns/">← Designing AI that does the work</a>
@@ -84,7 +73,7 @@
     </div>
   </main>
 <script src="../../assets/js/lab-pins.js?v=ad5a8d39" defer></script>
-<script src="../../assets/js/lab-overnight.js?v=86462fe6" defer></script>
+<script src="../../assets/js/lab-overnight.js?v=3ec607bf" defer></script>
   <footer class="site-footer"><span>© 2026 Diana Lafazan</span><span>Austin, TX</span></footer>
 </div>
 <script src="../../assets/js/site.js?v=9b7ea633" defer></script>

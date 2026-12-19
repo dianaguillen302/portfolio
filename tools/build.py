@@ -749,7 +749,7 @@ LAB = [
         tag="AI product design · 9 working patterns · 2026",
         line="Assistants are moving from answering questions to doing tasks: moving appointments, sending messages, giving refunds. These are nine patterns I use to keep people informed and in control. Each one is a working prototype.",
         brief="Show how I’d design an AI assistant that takes actions for a small business, so the owner always knows what it’s doing, can stop or undo it, and can trust it with more over time.",
-        note="A concept. The repair shop, customers and data are made up, the assistant’s behavior is scripted, and nothing is actually sent.",
+        note="A concept. The repair shop, customers and data are made up, the assistant’s behavior is scripted, and nothing is actually sent. Photos from Unsplash.",
         claude="Built the prototypes from my patterns and notes, then changed them round by round as I tested them. I chose the patterns, wrote the scenarios, decided how each one behaves, and reviewed every state before publishing.",
         list_label="The nine patterns",
         short="Nine patterns that keep people informed and in control when an assistant takes actions for them.",
@@ -761,32 +761,32 @@ LAB = [
         slug="overnight",
         num="02",
         title="The morning after",
-        tag="AI product design · An assistant that works alone · 2026",
-        line="The shop’s assistant works while the shop is closed: it answers customers, books jobs and orders parts. This is the owner’s morning review. She sees what it did, decides what it held back and catches its mistakes, on her laptop or her phone.",
-        brief="Design how a small-business owner checks an AI assistant’s night in a few minutes. She should know what it did, decide what it wasn’t allowed to, and find its mistakes, without reading a log.",
-        note="A concept, the same made-up repair shop as Lab 01. The night is scripted and nothing is actually sent.",
-        claude="Built the review and the phone view from my flows and notes, and changed them round by round as I tested them. I wrote the night, decided what it holds back and how mistakes surface, and reviewed every state.",
+        tag="AI product design · An assistant on the night shift · 2026",
+        line="Night Desk covers a small hotel’s front desk while it’s closed: it lets in late arrivals, answers guests and takes bookings. This is the owner’s morning. Before breakfast she decides the few things it wasn’t allowed to, and catches the mistake it couldn’t know it made.",
+        brief="Design how a small hotel owner checks an AI assistant’s night in a few minutes, before breakfast. She should know what it did, decide what it wasn’t allowed to, and find its mistakes, without reading a log.",
+        note="A concept. The hotel, guests and data are made up, the night is scripted, and nothing is actually sent. Photos from Unsplash.",
+        claude="Built the prototype from my flows and notes, and changed it round by round as I tested it. I wrote the night, decided what it holds back and how mistakes surface, and reviewed every state.",
         list_label="What’s in it",
-        items=["A summary that leads with what needs her", "Three things it held back, each with why", "A mistake it caught itself", "A mistake only she can catch", "The whole night, in order", "The same review on her phone"],
-        short="The owner’s morning review of what the assistant did while the shop was closed.",
-        calls=["Lead with what needs her, not a log of the night.",
+        items=["What needs her, one card at a time", "Why it held each one back", "A booking it isn’t sure about", "A mistake only she can catch", "The night, in order", "The whole hotel at a glance"],
+        short="A small hotel owner’s morning review of what the assistant did while the front desk was closed.",
+        calls=["Lead with what needs her, one decision at a time.",
                "Say why it held something back, in her own numbers: “Over your $100 refund limit.”"],
         cta="Try it",
     ),
 ]
 OVERNIGHT_CALLS = [
-    ("Lead with what needs her", ["The first thing she reads is how many things need her and how long they take, not a log of the night.",
-                                 "Everything else is counted, not listed: 12 messages, 5 bookings, 1 order. The details are one look away."]),
-    ("Say why it held back", ["Each held item names the limit it hit, in her own numbers: “Over your $100 refund limit.”",
-                              "Every card has a safe choice next to the main one: don’t refund, ask the customer first, I’ll call him myself."]),
-    ("Own its doubts", ["When it notices its own mistake, it says so in a separate list, “I might have gotten this wrong”, with a fix ready.",
-                        "That list is kept apart from things that need approval, so a doubt never looks like a routine yes-or-no."]),
-    ("Make mistakes easy to catch", ["The night reads in order, so related facts sit together. The parts order at 8:05 shows that what it told Kai at 8:52 is wrong.",
-                                    "Every message it sent has “Wrong?”. A text can’t be unsent, so it drafts a correction and offers a rule so it doesn’t happen again."]),
-    ("Phone first, laptop for the rest", ["The notification says the one number that matters: how many things need her.",
-                                         "The phone shows only those. The full night waits for the laptop, and both stay in step."]),
+    ("Lead with what needs her", ["The first thing she sees is how many things need her before breakfast, not a log of the night.",
+                                 "Everything else is counted, not listed: 14 messages, 4 bookings, 2 late check-ins. The details are one look away."]),
+    ("One decision at a time", ["The phone deals what it held back as cards, one at a time, so she can clear them with one thumb.",
+                                "Every card has a safe choice next to the main one: offer a credit, move him tomorrow, I’ll reply myself."]),
+    ("Say why it held back", ["Each card names the limit it hit, in her own numbers: “Over your $100 refund limit.”",
+                              "Prices for groups stay hers to set, even when the assistant could make a good guess."]),
+    ("Own its doubts", ["When it isn’t sure it got something right, the card says so, “I might have gotten this wrong”, with a fix ready."]),
+    ("Make mistakes easy to catch", ["Every message it sent sits in the night’s timeline with “Wrong?”. It can’t know the rooftop is closed this week. She can.",
+                                    "A text can’t be unsent, so it drafts a correction and offers to remember the rule."]),
+    ("The hotel at a glance", ["The room board marks the rooms that need her in yellow, and clears each one as she decides."]),
 ]
-OVERNIGHT_WATCH = "If the morning review takes longer than doing the work herself, the assistant isn’t helping. Held items should be rare, and her limits should grow as she trusts it more."
+OVERNIGHT_WATCH = "If the morning takes longer than doing the night shift herself, the assistant isn’t helping. Held cards should be rare, and her limits should grow as she trusts it more."
 
 PATTERNS = [
     dict(id="plan", name="Show the plan before acting",
@@ -928,7 +928,7 @@ def build_lab_patterns():
       <div class="pt-body">
         <figure class="stage">
           <figcaption class="stage-cap"><b>Prototype</b> Shop Assistant, a made-up product</figcaption>
-          <div class="app" data-pattern="{p["id"]}"><noscript><p class="app-nojs">This prototype needs JavaScript to run.</p></noscript></div>
+          <div class="app" data-skin="shop" data-pattern="{p["id"]}"><noscript><p class="app-nojs">This prototype needs JavaScript to run.</p></noscript></div>
         </figure>
         <aside class="pt-notes">
           <p class="label">Calls I made</p>
@@ -947,6 +947,11 @@ def build_lab_patterns():
       <h1>{x["title"]}</h1>
       <p class="lede">{x["line"]}</p>
       <p class="decision">{x["note"]}</p>
+      <figure class="shop-hero">
+        <img src="{pre}assets/img/lab/shop-floor.jpg" alt="" width="1600" height="807">
+        <figcaption><b>Shop Assistant</b>, the made-up product all nine patterns live in. Try it: pick Dana’s new time, then run the plan.</figcaption>
+        <div class="sh-tablet"><div class="sh-app" data-shop-hero data-img="{pre}assets/img/lab/"><noscript><p style="padding:24px">This prototype needs JavaScript to run.</p></noscript></div></div>
+      </figure>
       <div class="pt-brief">
         <div><p class="label">My brief</p><p>{x["brief"]}</p></div>
         <div><p class="label">What Claude did</p><p>{x["claude"]}</p></div>
@@ -960,7 +965,8 @@ def build_lab_patterns():
     </div>
   </main>
 <script src="{pre}{v('assets/js/lab-pins.js')}" defer></script>
-<script src="{pre}{v('assets/js/lab-agent-patterns.js')}" defer></script>"""
+<script src="{pre}{v('assets/js/lab-agent-patterns.js')}" defer></script>
+<script src="{pre}{v('assets/js/lab-shop-hero.js')}" defer></script>"""
     return page(f"{x['title']} · Lab · Diana Lafazan", "Nine working prototypes of how Diana Lafazan designs AI assistants that take actions: plans, progress, pausing, permissions, undo, confidence, sources, handoff and memory.",
                 body, pre, f"lab/{x['slug']}/", "share-product.jpg", css=["assets/css/lab.css"])
 
@@ -992,27 +998,15 @@ def build_lab_overnight():
     </section>
     <section class="pt" id="review" aria-labelledby="ov-review">
       <div class="pt-head">
-        <span class="num">On her laptop</span>
-        <h2 id="ov-review">7:02 AM. What happened overnight?</h2>
-        <p>Answer the three things it held back, then read through the night. One thing it told a customer is wrong. Can you spot it?</p>
+        <span class="num">7:02 AM</span>
+        <h2 id="ov-review">What happened overnight?</h2>
+        <p>Decide the four cards it held back, then read the night. One thing it told a guest is wrong, and only the owner could know it: the rooftop bar is closed all week for a private event. Can you spot it?</p>
       </div>
-      <figure class="stage">
-        <figcaption class="stage-cap"><b>Prototype</b> Shop Assistant, a made-up product</figcaption>
-        <div class="app ov-desk" data-ov="desk"><noscript><p class="app-nojs">This prototype needs JavaScript to run.</p></noscript></div>
+      <figure class="nd-scene">
+        <img class="nd-bg" src="{pre}assets/img/lab/hotel-room.jpg" alt="" width="1800" height="1200">
+        <figcaption class="nd-cap"><b>Prototype</b> Night Desk for The Juniper, a made-up 12-room hotel</figcaption>
+        <div class="nd" data-nd data-img="{pre}assets/img/lab/"><noscript><p class="app-nojs">This prototype needs JavaScript to run.</p></noscript></div>
       </figure>
-    </section>
-    <section class="pt" id="phone" aria-labelledby="ov-phone">
-      <div class="ov-phone-row">
-        <figure class="stage ov-phone-stage">
-          <figcaption class="stage-cap"><b>Prototype</b> Same night, on her phone</figcaption>
-          <div class="ov-device"><div class="app ov-phone" data-ov="phone"></div></div>
-        </figure>
-        <div class="pt-head ov-phone-copy">
-          <span class="num">On her phone</span>
-          <h2 id="ov-phone">She sees it before she gets to the shop</h2>
-          <p>The notification gives her the one number that matters. The phone shows only what needs her, and the laptop keeps the full night. They share the same data: handle something on the phone and the review above shows it.</p>
-        </div>
-      </div>
     </section>
     <section class="pt" id="calls" aria-labelledby="ov-calls">
       <div class="pt-head ov-calls-head"><h2 id="ov-calls">Calls I made</h2><p class="pin-hint">The numbers match the pins in the prototypes above. Some show up as you use them.</p></div>
