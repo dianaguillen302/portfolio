@@ -241,7 +241,7 @@
     var n = left();
     if (S.phone === 'lock') {
       phone.innerHTML = '<div class="ov-lock"><p class="ov-clock">7:02</p><p class="ov-date">Wednesday, December 17</p>' +
-        '<button type="button" class="ov-notif" data-a="phone-open"><span class="app-logo" aria-hidden="true"></span><span class="ov-notif-text">' +
+        '<button type="button" class="ov-notif" data-a="phone-open"><span class="app-logo" aria-hidden="true">S</span><span class="ov-notif-text">' +
         '<span class="ov-notif-top"><b>Shop Assistant</b><small>now</small></span>' +
         '<span>Overnight: ' + MSGS + ' messages answered, ' + BOOKED + ' jobs booked. <b>' + (n ? plural(n, 'thing needs', 'things need') + ' you.' : 'All caught up.') + '</b></span></span></button>' +
         '<p class="ov-tap">Tap the notification</p></div>';
@@ -320,8 +320,7 @@
   var nav = [['home', 'Today', true], ['inbox', 'Inbox'], ['book', 'Schedule'], ['money', 'Orders'], ['gear', 'Settings']].map(function (n) {
     return '<span class="ov-nav-i' + (n[2] ? ' on' : '') + '">' + ICON[n[0]] + '<small>' + n[1] + '</small></span>';
   }).join('');
-  desk.innerHTML = '<div class="app-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="app-url">shopassistant.app/today</span></div>' +
-    '<div class="app-top"><span class="app-logo" aria-hidden="true"></span><b>Shop Assistant</b><span class="app-sub">Wed, Dec 17</span>' +
+  desk.innerHTML = '<div class="app-top"><span class="app-logo" aria-hidden="true">S</span><b>Shop Assistant</b><span class="app-sub">Wed, Dec 17</span>' +
     '<button type="button" class="app-reset">Start over</button></div>' +
     '<div class="ov-shell"><nav class="ov-nav" aria-hidden="true">' + nav + '</nav><div class="app-body"></div></div>';
   desk.addEventListener('click', handle('desk'));
@@ -330,4 +329,10 @@
   $(desk, '.app-reset').addEventListener('click', function () { fresh(); renderAll(); });
   fresh();
   renderAll();
+  // Numbered pins match the numbered calls under the prototypes. 
+  if (window.labPins) {
+    window.labPins(desk, [[1, '.ov-hello .ov-status'], [2, '.ov-stats li:first-child span'], [3, '.ov-why'], [4, '.ov-cards .app-btn.quiet', 'after'],
+      [5, '.ov-card.flag .ov-title'], [6, '.ov-main > p.app-label ~ p.app-label'], [7, '.ov-night-head .app-label'], [8, '.ov-wrong', 'after']]);
+    window.labPins(phone, [[9, '.ov-notif-top b'], [10, '.ov-ph-rest']]);
+  }
 })();

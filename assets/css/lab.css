@@ -81,42 +81,44 @@ body::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; ri
 .pt-notes { position: sticky; top: 96px; }
 .pt-notes .label { margin-bottom: 8px; }
 .pt-notes .label + p, .pt-notes li { font-size: 15.5px; color: var(--muted); }
-.pt-notes ul { margin: 0 0 24px; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
-.pt-notes ul + .label { padding-top: 18px; border-top: 1px solid var(--line); }
+.pt-notes .pt-calls { margin-bottom: 20px; }
+.pt-calls + .label { padding-top: 18px; border-top: 1px solid var(--line); }
 
-/* ── The stage: a made-up product shown on a desk, apart from the portfolio ── */
-.stage { margin: 0; padding: clamp(14px, 2.6vw, 32px); border-radius: 24px; background: #DCE2EC radial-gradient(rgba(22, 24, 29, .13) 1px, transparent 1.2px) 0 0 / 16px 16px; }
-:root[data-theme="dark"] .stage { background-color: #262B35; background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.2px); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stage { background-color: #262B35; background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.2px); } }
-.stage-cap { display: flex; gap: 8px; align-items: center; margin: 0 0 12px 2px; color: #4A5261; font: 500 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
-.stage-cap b { padding: 2px 7px; border-radius: 4px; background: #16181D; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-:root[data-theme="dark"] .stage-cap { color: #AEB6C4; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stage-cap { color: #AEB6C4; } }
+/* ── The stage: the made-up product sits straight on the sheet, labeled in one line ── */
+.stage { margin: 0; }
+.stage-cap { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.stage-cap b { color: var(--accent); font-weight: 500; }
+
+/* ── Numbered pins: a pin in the prototype matches a numbered note beside it ── */
+.pin, .app span.pin { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px; border-radius: 50%; background: #1F35D6; color: #fff;
+  font: 700 10.5px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; letter-spacing: 0; text-decoration: none; vertical-align: 1px; flex: none; }
+.pt-calls, .ov-calls ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pt-calls li, .ov-calls li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--card-line); font-size: 15.5px; color: var(--muted); }
+.pt-calls li:first-child, .ov-calls li:first-child { border-top: 0; padding-top: 4px; }
+.pt-calls .pin, .ov-calls .pin { margin: 2px 0 0; background: var(--accent); color: var(--paper); }
+.pt-notes p.pin-hint, .ov-calls-head p.pin-hint { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+.pt-notes { padding-top: 14px; border-top: 1.5px solid var(--accent); }
 
 /* ── The app frame ── */
 .app { --ap-bg: #F5F6F8; --ap-surface: #FFFFFF; --ap-ink: #16181D; --ap-muted: #5B6270; --ap-line: #E2E5EA; --ap-blue: #2E55E6; --ap-blue-bg: #EEF2FE;
   --ap-ok: #0B7A4B; --ap-ok-bg: #E3F4EA; --ap-warn: #8A4B00; --ap-warn-bg: #FFF3DC; --ap-warn-line: #F0B44C; --ap-bad: #B42318;
   --ap-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
-  color-scheme: light; position: relative; overflow: hidden; min-height: 420px; border-radius: 6px; background: var(--ap-bg); color: var(--ap-ink);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .05), 0 24px 60px -36px rgba(0, 0, 0, .45); font-size: 15px; line-height: 1.5; }
+  color-scheme: light; position: relative; overflow: hidden; min-height: 420px; border: 1px solid #D3D8E8; border-radius: 10px; background: var(--ap-bg); color: var(--ap-ink); font-size: 15px; line-height: 1.5; }
 .app, .app :is(h1, h2, h3, h4, button, input, textarea, select) { font-family: var(--ap-font); letter-spacing: -0.005em; }
 .app p { color: inherit; }
 .app b { color: var(--ap-ink); font-weight: 650; }
 .app :focus-visible { outline: 2px solid var(--ap-blue); outline-offset: 2px; }
 .app svg { width: 16px; height: 16px; flex: none; }
 .app-nojs { padding: 24px; }
-.app-chrome { display: flex; align-items: center; gap: 7px; padding: 9px 12px; background: #E9ECF1; border-bottom: 1px solid var(--ap-line); }
-.app-chrome i { width: 10px; height: 10px; border-radius: 50%; background: #CDD2DA; }
-.app-url { flex: 0 1 280px; margin: 0 auto; padding: 3px 12px; border-radius: 6px; background: #fff; color: var(--ap-muted); font: 12px var(--ap-font); text-align: center; transform: translateX(-20px); }
 .app-top { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--ap-surface); border-bottom: 1px solid var(--ap-line); font-size: 14px; }
-.app-logo { width: 22px; height: 22px; border-radius: 7px; background: conic-gradient(from 210deg, #2E55E6, #7C9BFF, #2E55E6); }
+.app-logo { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #161B38; color: #fff; font: 700 12px/1 var(--ap-font); flex: none; }
 .app-sub { color: var(--ap-muted); }
 .app-sub::before { content: "·"; margin-right: 10px; }
 .app-reset { margin-left: auto; padding: 5px 10px; border: 1px solid var(--ap-line); border-radius: 8px; background: none; color: var(--ap-muted); font: 600 12.5px var(--ap-font); cursor: pointer; }
 .app-reset:hover { color: var(--ap-ink); border-color: var(--ap-ink); }
 .app-body { display: flex; flex-direction: column; gap: 14px; padding: clamp(14px, 2vw, 22px); }
 
-.app-you { align-self: flex-end; max-width: 80%; padding: 9px 14px; border-radius: 10px 10px 2px 10px; background: var(--ap-ink); color: #fff !important; font-weight: 600; font-size: 14.5px; }
+.app-you { align-self: flex-end; max-width: 80%; padding: 9px 14px; border-radius: 10px 10px 2px 10px; background: #EEF0F6; color: var(--ap-ink) !important; font-weight: 500; font-size: 14.5px; }
 .app-bot { align-self: flex-start; max-width: 92%; padding: 11px 14px; border-radius: 2px 10px 10px 10px; background: var(--ap-surface); border: 1px solid var(--ap-line); }
 .app-bot.ok { border-color: #BFE3CD; background: var(--ap-ok-bg); }
 .app-bot.none { border-style: dashed; }
@@ -314,11 +316,8 @@ body::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; ri
   --ov-soft: #F1F1EE; --ov-shadow: 0 1px 2px rgba(23, 24, 27, .04), 0 10px 28px -18px rgba(23, 24, 27, .18);
   font-variant-numeric: tabular-nums; }
 .ov-desk { min-height: 0; }
-.stage:has(.ov-desk, .ov-phone) { background-color: #E6E4DE; background-image: radial-gradient(rgba(23, 24, 27, .10) 1px, transparent 1.2px); }
-.ov-desk .app-chrome { background: #F1F1EE; }
-.ov-desk .app-chrome i { background: #D9D9D4; }
 .ov-desk .app-top, .ov-phone .ov-ph-top { border-color: var(--ap-line); }
-.ov-desk .app-logo, .ov-phone .app-logo { background: radial-gradient(circle at 30% 30%, #5A5D66, #17181B 70%); }
+.ov-desk .app-logo, .ov-phone .app-logo { background: #17181B; }
 .ov-desk .app-btn:hover, .ov-phone .app-btn:hover { background: #000; }
 .ov-desk .app-btn.small, .ov-phone .app-btn.small { min-height: 34px; padding: 0 14px; border-radius: 8px; font-weight: 600; }
 .ov-desk .app-btn.quiet:hover, .ov-phone .app-btn.quiet:hover { background: var(--ap-surface); box-shadow: inset 0 0 0 1px #C9C9C4; }
@@ -483,7 +482,7 @@ body::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; ri
 .ov-date { margin-top: 8px; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, .75) !important; }
 .ov-notif { display: flex; gap: 10px; align-items: flex-start; width: 100%; margin-top: 40px; padding: 12px; border: 0; border-radius: 20px; background: rgba(255, 255, 255, .78); color: var(--ap-ink); text-align: left; font: 13.5px/1.4 var(--ap-font); cursor: pointer; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: transform .2s ease; }
 .ov-notif:hover { transform: scale(1.02); }
-.ov-notif .app-logo { flex: none; width: 30px; height: 30px; border-radius: 8px; }
+.ov-notif .app-logo { flex: none; width: 30px; height: 30px; border-radius: 8px; font-size: 15px; }
 .ov-notif-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ov-notif-top { display: flex; justify-content: space-between; gap: 8px; }
 .ov-notif-top small { color: var(--ap-muted); }
@@ -508,7 +507,6 @@ body::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; ri
 /* Calls */
 .ov-calls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 44px); }
 .ov-calls .label { margin-bottom: 8px; }
-.ov-calls ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; color: var(--muted); }
 .ov-watch { max-width: 720px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
 .ov-watch .label { margin-bottom: 8px; }
 .ov-watch p:not(.label) { font-size: 16px; color: var(--muted); }
@@ -539,7 +537,6 @@ body::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; ri
   .ov-act { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; text-align: left; gap: 6px 12px; }
   .ov-phone-stage { justify-self: stretch; }
   .ov-device { width: 100%; max-width: 320px; margin: 0 auto; }
-  .app-url { transform: none; margin: 0 0 0 6px; }
   .pt-brief, .pt-index ol, .st-list, .pm-levels, .sr-grid, .ho-grid, .mm-grid { grid-template-columns: minmax(0, 1fr); }
   .pl-appt label { grid-template-columns: 17px minmax(0, 1fr); }
   .pl-what { grid-column: 2; }

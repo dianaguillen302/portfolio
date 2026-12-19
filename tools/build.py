@@ -918,7 +918,7 @@ def build_lab_patterns():
     index = "".join(f'<li><a href="#{p["id"]}"><b>{i:02d}</b>{p["name"]}</a></li>' for i, p in enumerate(PATTERNS, 1))
     sections = []
     for i, p in enumerate(PATTERNS, 1):
-        calls = "".join(f"<li>{c}</li>" for c in p["calls"])
+        calls = "".join(f'<li><span class="pin" aria-hidden="true">{k}</span><span>{c}</span></li>' for k, c in enumerate(p["calls"], 1))
         sections.append(f"""    <section class="pt" id="{p["id"]}" aria-labelledby="pt-{p["id"]}">
       <div class="pt-head">
         <span class="num">{i:02d}</span>
@@ -932,7 +932,8 @@ def build_lab_patterns():
         </figure>
         <aside class="pt-notes">
           <p class="label">Calls I made</p>
-          <ul>{calls}</ul>
+          <p class="pin-hint">The numbers match the prototype. Some show up as you use it.</p>
+          <ol class="pt-calls">{calls}</ol>
           <p class="label">Watch out</p>
           <p>{p["watch"]}</p>
         </aside>
@@ -958,6 +959,7 @@ def build_lab_patterns():
       <a class="link" href="../{LAB[1]["slug"]}/">Next: {LAB[1]["title"]} →</a>
     </div>
   </main>
+<script src="{pre}{v('assets/js/lab-pins.js')}" defer></script>
 <script src="{pre}{v('assets/js/lab-agent-patterns.js')}" defer></script>"""
     return page(f"{x['title']} · Lab · Diana Lafazan", "Nine working prototypes of how Diana Lafazan designs AI assistants that take actions: plans, progress, pausing, permissions, undo, confidence, sources, handoff and memory.",
                 body, pre, f"lab/{x['slug']}/", "share-product.jpg", css=["assets/css/lab.css"])
@@ -966,8 +968,15 @@ def build_lab_patterns():
 def build_lab_overnight():
     pre = "../../"
     x = LAB[1]
-    calls = "".join(f"""        <div><p class="label">{h}</p><ul>{"".join(f"<li>{c}</li>" for c in cs)}</ul></div>
-""" for h, cs in OVERNIGHT_CALLS)
+    groups, k = [], 0
+    for h, cs in OVERNIGHT_CALLS:
+        items = ""
+        for c in cs:
+            k += 1
+            items += f'<li><span class="pin" aria-hidden="true">{k}</span><span>{c}</span></li>'
+        groups.append(f"""        <div><p class="label">{h}</p><ol start="{k - len(cs) + 1}">{items}</ol></div>
+""")
+    calls = "".join(groups)
     body = f"""{header("../../")}
   <main>
     <section class="project-head">
@@ -1006,7 +1015,7 @@ def build_lab_overnight():
       </div>
     </section>
     <section class="pt" id="calls" aria-labelledby="ov-calls">
-      <div class="pt-head"><h2 id="ov-calls">Calls I made</h2></div>
+      <div class="pt-head ov-calls-head"><h2 id="ov-calls">Calls I made</h2><p class="pin-hint">The numbers match the pins in the prototypes above. Some show up as you use them.</p></div>
       <div class="ov-calls">
 {calls}      </div>
       <div class="ov-watch"><p class="label">Watch out</p><p>{OVERNIGHT_WATCH}</p></div>
@@ -1016,6 +1025,7 @@ def build_lab_overnight():
       <a class="link" href="../../digital/">See my product work →</a>
     </div>
   </main>
+<script src="{pre}{v('assets/js/lab-pins.js')}" defer></script>
 <script src="{pre}{v('assets/js/lab-overnight.js')}" defer></script>"""
     return page(f"{x['title']} · Lab · Diana Lafazan", "A working prototype by Diana Lafazan: how a small-business owner reviews what an AI assistant did overnight, decides what it held back and catches its mistakes.",
                 body, pre, f"lab/{x['slug']}/", "share-product.jpg", css=["assets/css/lab.css"])

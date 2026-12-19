@@ -15,7 +15,7 @@
 
   // Every prototype sits in the same app frame, so they read as one product.
   function frame(root, sub, init) {
-    root.innerHTML = '<div class="app-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="app-url">shopassistant.app</span></div><div class="app-top"><span class="app-logo" aria-hidden="true"></span><b>Shop Assistant</b><span class="app-sub">' + sub + '</span>' +
+    root.innerHTML = '<div class="app-top"><span class="app-logo" aria-hidden="true">S</span><b>Shop Assistant</b><span class="app-sub">' + sub + '</span>' +
       '<button type="button" class="app-reset">Start over</button></div><div class="app-body"></div>';
     // A fresh body on every start, so no click handlers pile up across resets.
     function start() {
@@ -551,6 +551,20 @@
     paintList(); paintChips();
   };
 
+  // Numbered pins on the parts of each prototype that the numbered notes beside it talk about.
+  // [number, selector, 'in' (default) or 'after']. A pin shows up when its part is on screen.
+  var PINS = {
+    plan: [[1, '.pl-steps > li:first-child .pl-step > span'], [2, '.pl-warn, .pl-pick > span'], [3, '[data-run]', 'after']],
+    progress: [[1, '.pg-count'], [2, '.pg-problem b'], [3, '[data-away], .pg-chip', 'after']],
+    steer: [[1, '[data-pause]', 'after'], [2, '[data-redo]', 'after'], [3, '.st-tag', 'after']],
+    permission: [[1, '.pm-levels > div:first-child > b'], [2, '.pm-q'], [3, '.pm-rule, .pm-rules .app-label']],
+    undo: [[1, '.app-body > .app-label'], [2, '.un-fixed', 'after'], [3, '.un-warn > span:not(.app-actions)']],
+    confidence: [[1, '.cf-flag'], [2, '.app-body > .app-label'], [3, '[data-accept], .cf-surehead .cf-cat', 'after']],
+    sources: [[1, '.app-cite', 'after'], [2, '[data-ask-sam]', 'after']],
+    handoff: [[1, '.ho-tag', 'after'], [2, '.ho-status'], [3, '.ho-sum > li:first-child']],
+    memory: [[1, '.mm-top .app-label'], [2, '.mm-switch'], [3, '.mm-note, .mm-review']]
+  };
+
   var SUBS = {
     plan: 'Owner · Maya', progress: 'Owner · Maya', steer: 'Owner · Maya', permission: 'Owner · Maya', undo: 'Activity',
     confidence: 'Owner · Maya', sources: 'Owner · Maya', handoff: 'Customer chat', memory: 'Owner · Maya'
@@ -558,5 +572,6 @@
   document.querySelectorAll('[data-pattern]').forEach(function (root) {
     var id = root.dataset.pattern;
     if (P[id]) frame(root, SUBS[id], P[id]);
+    if (PINS[id] && window.labPins) window.labPins(root, PINS[id]);
   });
 })();
