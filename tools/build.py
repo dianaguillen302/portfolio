@@ -45,7 +45,7 @@ PROJECTS = {
                      before_cap="Before: a full-screen brand carousel. No menu, no way to book a service or find a branch.",
                      after_cap="After: a menu named by what people came to do, with booking and the phone in every header."),
         hide_slides={3},
-        facts=[("Client", "Automotor Paraguay (Grupo BOGA)"), ("Year", "2025"),
+        facts=[("Client", "Automotor Paraguay"), ("Year", "2025"),
                ("Role", "Sole designer: research, IA, UI, Framer build"), ("Scope", "9 brands · 21 branch pages · 4 cities")],
         live=("automotor.com.py", "https://automotor.com.py"),
         behance="https://www.behance.net/gallery/232098707/Automotor-Paraguay-Multi-Brand-Dealership-Platform",
