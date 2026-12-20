@@ -30,7 +30,7 @@
   // Tonight: in = guests in, arr = arriving today, '' = free
   var ROOMS = ['in', 'in', 'arr', 'in', 'in', 'in', '', 'in', 'in', 'arr', '', 'in'];
   var s;
-  function reset() { s = { i: 0, res: {}, open: null, fixed: false, rule: true, typed: {} }; }
+  function reset() { s = { i: 0, res: {}, open: null, fixed: false, rule: true, typed: {}, locked: !still, opening: false }; }
 
   function draw() {
     var left = CARDS.length - s.i;
@@ -56,8 +56,10 @@
     if (left) {
       for (var k = CARDS.length - 1; k >= s.i; k--) {
         var c = CARDS[k], d = k - s.i;
-        deck += '<article class="nd-card' + (d === 0 ? ' nd-front' : '') + '" data-k="' + k + '" style="transform:translateY(' + d * 12 + 'px) scale(' + (1 - d * .05) + ');z-index:' + (10 - d) + (d > 2 ? ';opacity:0' : '') + '"' + (d ? ' aria-hidden="true"' : '') + '>' +
-          '<div class="nd-im"><img src="' + IMG + 'hotel-' + (k + 1) + '.jpg" alt="" width="700" height="420"><span class="nd-where">' + c[2] + '</span><span class="nd-tag">' + c[3] + '</span></div>' +
+        deck += '<article class="nd-card' + (d === 0 ? ' nd-front' : '') + '" data-k="' + k + '" style="transform:translateY(' + d * 12 + 'px) scale(' + (1 - d * .05) + ');z-index:' + (10 - d) + (d > 2 ? ';opacity:0' : '') + '"' +
+          (d ? ' aria-hidden="true"' : ' tabindex="0" aria-label="' + esc(c[0] + '. ' + c[3] + '. Arrow right: ' + c[5] + '. Arrow left: ' + c[6] + '.') + '"') + '>' +
+          (d === 0 ? '<span class="nd-stamp r" aria-hidden="true">' + c[5] + '</span><span class="nd-stamp l" aria-hidden="true">' + c[6] + '</span>' : '') +
+          '<div class="nd-im"><img src="' + IMG + 'hotel-' + (k + 1) + '.jpg" alt="" width="700" height="420" draggable="false"><span class="nd-where">' + c[2] + '</span><span class="nd-tag">' + c[3] + '</span></div>' +
           '<div class="nd-bd"><h4>' + c[0] + (c[1] ? ' <em>' + c[1] + '</em>' : '') + '</h4><p>' + c[4] + '</p>' +
           (d === 0 ? '<div class="nd-acts"><button type="button" class="main" data-a="7">' + c[5] + '</button><button type="button" data-a="8">' + c[6] + '</button></div>' : '') + '</div></article>';
       }
@@ -69,10 +71,14 @@
         '<div class="nd-fc nd-night"><h3>The night <span>' + decided + ' of 4 decided</span></h3><ol class="nd-tl">' + night + '</ol></div>' +
       '</div>' +
       '<div class="nd-phone"><div class="nd-screen"><div class="nd-island" aria-hidden="true"></div>' +
-        '<div class="nd-ph-h"><p><small>7:02 AM · Breakfast at 7:30</small>Good morning, Nora</p><span class="nd-cnt" aria-live="polite">' + (left ? left + ' need you' : 'Done') + '</span></div>' +
+        (s.locked ? '<div class="nd-lock"><img src="' + IMG + 'hotel-room.jpg" alt="" draggable="false"><p class="nd-lock-t"><span>Wednesday, December 17</span><b>7:00</b></p>' +
+          '<button type="button" class="nd-lock-n" data-unlock><span class="nd-logo" aria-hidden="true">N</span><span><b>Night Desk <small>now</small></b>4 things need you before breakfast. Tap to review.</span></button>' +
+          '<p class="nd-lock-hint" aria-hidden="true">Tap the notification</p></div></div></div>' : '<div class="nd-app' + (s.opening ? ' opening' : '') + '">') +
+        (s.locked ? '' : '<div class="nd-ph-h"><p><small>7:02 AM · Breakfast at 7:30</small>Good morning, Nora</p><span class="nd-cnt" aria-live="polite">' + (left ? left + ' need you' : 'Done') + '</span></div>' +
         '<div class="nd-deck">' + deck + '</div>' +
         '<div class="nd-dots" aria-hidden="true">' + CARDS.map(function (c, k) { return '<i class="' + (k === s.i ? 'on' : k < s.i ? 'past' : '') + '"></i>'; }).join('') + '</div>' +
-        '<button type="button" class="nd-reset" data-reset>Start over</button></div></div>' +
+        (left ? '<p class="nd-hint" aria-hidden="true"><span>← ' + esc(CARDS[s.i][6]) + '</span><span>Swipe</span><span>' + esc(CARDS[s.i][5]) + ' →</span></p>' : '') +
+        '<button type="button" class="nd-reset" data-reset>Start over</button></div></div></div>') +
       '<div class="nd-col nd-r">' +
         '<div class="nd-notif"><span class="nd-logo" aria-hidden="true">N</span><div><b>Night Desk · 7:00 AM</b><small>' + (left ? left + (left === 1 ? ' thing needs' : ' things need') + ' you before breakfast.' : 'All decided. The hotel is ready.') + '</small></div></div>' +
         '<div class="nd-fc nd-board"><h3>The Juniper · 12 rooms <span>Tonight</span></h3><div class="nd-rooms" role="img" aria-label="Room board. ' + CARDS.filter(function (c, j) { return c[9] && !heldDone(j); }).length + ' rooms need you.">' + rooms + '</div>' +
@@ -82,16 +88,10 @@
 
   root.addEventListener('click', function (e) {
     var t = e.target;
+    if (drag && drag.moved) return;
     var a = t.closest('[data-a]');
-    if (a) {
-      var card = a.closest('.nd-card'), k = s.i;
-      s.res[k] = CARDS[k][+a.dataset.a];
-      if (still) { s.i++; draw(); focusDeck(); return; }
-      card.classList.add(a.dataset.a === '7' ? 'out-r' : 'out-l');
-      root.querySelectorAll('.nd-front button').forEach(function (b) { b.disabled = true; });
-      setTimeout(function () { s.i++; draw(); focusDeck(); }, 380);
-      return;
-    }
+    if (a) { decide(+a.dataset.a); return; }
+    if (t.closest('[data-unlock]')) { s.locked = false; s.opening = !still; draw(); s.opening = false; focusDeck(); return; }
     var w = t.closest('[data-wrong]');
     if (w) { var n = +w.dataset.wrong; s.open = s.open === n ? null : n; draw(); var f = root.querySelector('.nd-fix button, .nd-fix textarea'); if (f) f.focus(); return; }
     if (t.closest('[data-send]')) { s.fixed = true; s.open = null; draw(); return; }
@@ -105,7 +105,69 @@
     s.typed[ta.dataset.type] = ta.value;
     var b = root.querySelector('[data-send-other]'); if (b) b.disabled = !ta.value.trim();
   });
-  function focusDeck() { var b = root.querySelector('.nd-front [data-a="7"]') || root.querySelector('[data-reset]'); if (b) b.focus({ preventScroll: true }); }
+  // Decide the front card: 7 = main choice (flies right), 8 = safe choice (flies left).
+  var busy = false;
+  function decide(choice, fromX) {
+    if (busy || s.i >= CARDS.length) return;
+    var card = root.querySelector('.nd-front'), k = s.i;
+    s.res[k] = CARDS[k][choice];
+    if (still || !card) { s.i++; draw(); focusDeck(); return; }
+    busy = true;
+    var dir = choice === 7 ? 1 : -1, x = (fromX || 0);
+    card.style.transition = 'transform .42s cubic-bezier(.2,.7,.3,1), opacity .42s ease';
+    card.style.transform = 'translateX(' + (dir * 460 + x * .2) + 'px) rotate(' + dir * 18 + 'deg)';
+    card.style.opacity = '0';
+    card.classList.add(dir > 0 ? 'pick-r' : 'pick-l');
+    root.querySelectorAll('.nd-front button').forEach(function (b) { b.disabled = true; });
+    setTimeout(function () { busy = false; s.i++; draw(); focusDeck(); }, 360);
+  }
+  // Swipe the front card with a finger or the mouse. It tilts as it moves and springs back if let go early.
+  var drag = null;
+  root.addEventListener('pointerdown', function (e) {
+    var card = e.target.closest('.nd-front');
+    if (!card || busy || e.target.closest('button') || e.button > 0) return;
+    drag = { card: card, x0: e.clientX, y0: e.clientY, dx: 0, moved: false, id: e.pointerId };
+    card.style.transition = 'none';
+  });
+  root.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return;
+      if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // a vertical scroll, not a swipe
+      drag.moved = true;
+      try { drag.card.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    drag.dx = dx;
+    var p = Math.max(-1, Math.min(1, dx / 120));
+    drag.card.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 18 + 'deg)';
+    drag.card.style.setProperty('--r', Math.max(0, p));
+    drag.card.style.setProperty('--l', Math.max(0, -p));
+  });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var d = drag;
+    if (Math.abs(d.dx) > 110) { decide(d.dx > 0 ? 7 : 8, d.dx); }
+    else if (d.moved) {
+      d.card.style.transition = 'transform .5s cubic-bezier(.3,1.6,.5,1)';
+      d.card.style.transform = 'translateY(0) scale(1)';
+      d.card.style.setProperty('--r', 0); d.card.style.setProperty('--l', 0);
+    }
+    setTimeout(function () { drag = null; }, 0);
+  }
+  root.addEventListener('pointerup', endDrag);
+  root.addEventListener('pointercancel', endDrag);
+  root.addEventListener('keydown', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('nd-front')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); decide(7); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); decide(8); }
+  });
+
+  // Keep keyboard users on the deck; don't draw a focus ring for mouse and touch.
+  var kb = false;
+  root.addEventListener('keydown', function () { kb = true; }, true);
+  root.addEventListener('pointerdown', function () { kb = false; }, true);
+  function focusDeck() { if (!kb) return; var b = root.querySelector('.nd-front') || root.querySelector('[data-reset]'); if (b && !s.locked) b.focus({ preventScroll: true }); }
 
   reset();
   draw();
