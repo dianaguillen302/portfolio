@@ -882,3 +882,11 @@ body::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; ri
 @media (prefers-reduced-motion: reduce) { .nd-allset .nd-sun { animation: none; } }
 .nd-allset > div { position: static; }
 .nd-allset b, .nd-allset small { position: relative; }
+/* Medium screens keep the bento: the plan across the top, photo and run side by side, the chart below. */
+@media (max-width: 1000px) {
+  .sh-plan { grid-column: span 12; }
+  .sh-photo, .sh-run { grid-column: span 6; }
+  .sh-photo { min-height: 190px; }
+}
+@media (max-width: 700px) { .sh-photo, .sh-run { grid-column: span 12; } }
+@media (hover: none) { .sh-drag-hint { display: none; } }
