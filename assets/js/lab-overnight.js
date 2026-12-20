@@ -65,6 +65,9 @@
       }
     } else deck = '<div class="nd-allset"><div><span class="nd-sun" aria-hidden="true"></span><b>You’re all set</b><small>Breakfast starts at 7:30. Have a good day, Nora.</small></div></div>';
     var decided = Object.keys(s.res).length;
+    // The room's light follows her morning: night while things wait, full sun once she's done.
+    var scene = root.closest('.nd-scene');
+    if (scene) { scene.style.setProperty('--day', s.locked ? 0 : (.15 + decided / CARDS.length * .85).toFixed(3)); scene.classList.toggle('nd-sunup', !left); }
     root.innerHTML =
       '<div class="nd-col nd-l">' +
         '<div class="nd-fc nd-slept"><h3>While you slept <span>11 PM – 7 AM</span></h3><div class="nd-stats"><div><b>14</b><small>guest messages answered</small></div><div><b>4</b><small>rooms booked, $1,280</small></div><div><b>2</b><small>late arrivals let in</small></div></div></div>' +

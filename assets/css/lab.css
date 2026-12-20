@@ -859,3 +859,26 @@ body::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; ri
 .nd-reset { position: static; transform: none; display: block; margin: 12px auto 0; }
 .nd-ph-h p small { white-space: nowrap; }
 @media (max-width: 700px) { .nd-screen { min-height: 660px; } }
+
+/* ─── Night Desk: the room goes from night to morning as she decides (Dec 19) ─── */
+.nd-scene { --day: 0; isolation: isolate; background: #120B2C; }
+.nd-bg { z-index: 0; filter: brightness(calc(.38 + var(--day) * .66)) saturate(calc(.55 + var(--day) * .5)) hue-rotate(calc((1 - var(--day)) * 12deg)); transition: filter 1.6s ease; }
+/* Night: a deep violet wash. Fades as the morning comes. */
+.nd-scene::after { z-index: 1; background: linear-gradient(180deg, rgba(20,10,60,.55), rgba(30,16,70,.7)); opacity: calc(1 - var(--day) * .8); transition: opacity 1.6s ease; }
+/* Morning: warm window light from the top right, growing as she clears cards. */
+.nd-scene::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(120% 90% at 88% -10%, rgba(255,206,120,.7), rgba(255,180,110,.22) 45%, transparent 70%), linear-gradient(180deg, transparent 55%, rgba(42,27,74,.28));
+  opacity: var(--day); transition: opacity 1.6s ease; }
+.nd-cap, .nd { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .nd-bg, .nd-scene::before, .nd-scene::after { transition: none; } }
+.nd-scene::before { background: radial-gradient(110% 85% at 90% -12%, rgba(255,204,112,.85), rgba(255,170,100,.3) 42%, transparent 68%), linear-gradient(180deg, transparent 55%, rgba(42,27,74,.28)); }
+/* The last card is a sunrise: the sun comes up over a dawn sky. */
+.nd-allset { position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; padding: 28px 24px; background: linear-gradient(180deg, #2A1B4A 0%, #5E3A7E 38%, #E99A78 70%, #FFE2A8 100%); color: var(--v); }
+.nd-allset .nd-sun { position: absolute; left: 50%; top: 34%; width: 104px; height: 104px; margin: 0 0 0 -52px; background: radial-gradient(circle, #FFF3C4 0 40%, var(--but) 70%); box-shadow: 0 0 80px 24px rgba(255,212,92,.55); animation: nd-rise 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.nd-allset > div { position: relative; }
+.nd-allset b { color: var(--v); font-size: 26px; }
+.nd-allset small { display: block; margin-top: 4px; opacity: .85; color: var(--v); }
+@keyframes nd-rise { from { transform: translateY(150px); opacity: .4; box-shadow: 0 0 30px 4px rgba(255,212,92,.2); } }
+@media (prefers-reduced-motion: reduce) { .nd-allset .nd-sun { animation: none; } }
+.nd-allset > div { position: static; }
+.nd-allset b, .nd-allset small { position: relative; }
